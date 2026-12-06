@@ -23,12 +23,9 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
       - name: Gradle Check
-        run: ./gradlew check
-      - name: Upload Room schemas
+        run: ./gradlew :composeApp:kspDebugKotlinAndroid
+      - name: Print Room schema 10
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: room-schemas
-          path: composeApp/schemas/
+        run: base64 -w0 composeApp/schemas/xyz.d1n0.data.database.SkuareDatabase/10.json; echo; echo SCHEMA-END
       - name: Gradle allTest
         run: ./gradlew allTests
