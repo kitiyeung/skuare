@@ -10,8 +10,8 @@ import xyz.d1n0.lib.helper.toBcdByteArray
 data class ReminderConfig(
 	val enable: Boolean,
 	val recurrence: ReminderRecurrence,
-	var startDate: LocalDate,
-	var endDate: LocalDate,
+	val startDate: LocalDate,
+	val endDate: LocalDate,
 	val daysOfWeek: Set<ReminderDayOfWeek>,
 ) {
 	companion object {
