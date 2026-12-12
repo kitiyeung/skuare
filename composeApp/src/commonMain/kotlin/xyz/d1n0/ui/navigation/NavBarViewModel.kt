@@ -11,10 +11,10 @@ import xyz.d1n0.Log
 import xyz.d1n0.connection.WatchConnectionManager
 import xyz.d1n0.data.database.PairedWatch
 import xyz.d1n0.data.repository.PairedWatchRepository
-import xyz.d1n0.lib.connection.ConnectionState
-import xyz.d1n0.lib.model.CustomWatchModel
-import xyz.d1n0.lib.model.Watch
-import xyz.d1n0.lib.model.WatchErrorPacket
+import xyz.d1n0.kasio.connection.ConnectionState
+import xyz.d1n0.kasio.model.CustomWatchModel
+import xyz.d1n0.kasio.model.Watch
+import xyz.d1n0.kasio.model.WatchErrorPacket
 
 class NavBarViewModel(private val watch: Watch) : ViewModel(), KoinComponent {
 	private val pairedWatchRepository: PairedWatchRepository by inject()

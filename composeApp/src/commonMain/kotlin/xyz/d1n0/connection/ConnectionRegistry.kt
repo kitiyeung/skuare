@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import xyz.d1n0.lib.helper.runSuspendCatching
+import xyz.d1n0.kasio.helper.runSuspendCatching
 
 /**
  * Owns at most one connected resource per id and releases each one when its disconnection is

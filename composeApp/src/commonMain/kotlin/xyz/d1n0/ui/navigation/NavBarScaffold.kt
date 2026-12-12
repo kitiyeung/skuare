@@ -33,7 +33,7 @@ import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.ParametersDefinition
 import org.koin.core.parameter.parametersOf
 import xyz.d1n0.connection.WatchConnectionManager
-import xyz.d1n0.lib.connection.ConnectionState
+import xyz.d1n0.kasio.connection.ConnectionState
 import xyz.d1n0.resources.*
 import xyz.d1n0.ui.component.CustomWatchModelDialog
 import xyz.d1n0.ui.component.CustomWatchModelIntroDialog
@@ -47,7 +47,7 @@ import xyz.d1n0.ui.screen.settings.SettingsScreenViewModel
 import xyz.d1n0.ui.screen.timer.TimerScreenViewModel
 
 /**
- * @param watchId [xyz.d1n0.lib.model.Watch.id] of the watch to show. [onDisconnect] is called
+ * @param watchId [xyz.d1n0.kasio.model.Watch.id] of the watch to show. [onDisconnect] is called
  *        instead if it isn't connected.
  * @param startRoute Route of the tab to open on, e.g. the one the user was on before a reload.
  *        Timezones if null or the watch has no such tab.

@@ -7,13 +7,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import xyz.d1n0.lib.KasioLog
-import xyz.d1n0.lib.connection.ConnectionState
+import xyz.d1n0.kasio.KasioLog
+import xyz.d1n0.kasio.connection.ConnectionState
 import xyz.d1n0.data.database.PairedWatch
 import xyz.d1n0.data.database.knownAdvertisedName
 import xyz.d1n0.data.repository.PairedWatchRepository
-import xyz.d1n0.lib.connection.WatchPeripheral
-import xyz.d1n0.lib.model.Watch
+import xyz.d1n0.kasio.connection.WatchPeripheral
+import xyz.d1n0.kasio.model.Watch
 import xyz.d1n0.sync.WatchConnectionNotifier
 
 /**

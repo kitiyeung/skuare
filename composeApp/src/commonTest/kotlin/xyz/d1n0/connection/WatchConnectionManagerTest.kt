@@ -4,8 +4,8 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import xyz.d1n0.data.database.PairedWatch
-import xyz.d1n0.lib.connection.ConnectionState
-import xyz.d1n0.lib.model.Watch
+import xyz.d1n0.kasio.connection.ConnectionState
+import xyz.d1n0.kasio.model.Watch
 import xyz.d1n0.sync.WatchConnectionNotifier
 import kotlin.test.Test
 import kotlin.test.assertEquals
