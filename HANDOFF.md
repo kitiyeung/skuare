@@ -45,6 +45,7 @@ A new signature changes the head. Wait for Unit Test on the new head before you 
 | PR | Branch | Left to do | Status |
 |---|---|---|---|
 | 193 | `fix/keep-unread-alarms` | add `texts/fixes/unread-alarms/readback.patch` to the single commit, sign, push, check Unit Test, update the PR text | to do |
+| 142 | `feat/i18n-yue` | re-sign the one commit, push, check Unit Test, mark the PR ready for review if it is a draft (see below) | to do |
 
 The patch applies on 348cd6db. On that branch:
 
@@ -56,6 +57,19 @@ git push --force-with-lease
 ```
 
 The patch makes the text of PR 193 out of date. After Unit Test is green, replace the PR body with the body in `texts/fixes/unread-alarms/pr.md` (all lines after the title).
+
+PR 142: the Cantonese wording is approved. The branch is one commit on upstream main at 0499c82, head 48aadcf, with a green Unit Test but no verified signature.
+
+```
+git fetch origin
+git rev-parse --short origin/feat/i18n-yue
+git worktree add --detach ../skuare-yue origin/feat/i18n-yue
+cd ../skuare-yue
+git commit --amend --no-edit -S
+git push --force-with-lease=feat/i18n-yue:48aadcfe049c096059eea6e47cf7c9fd8a5c30b8 origin HEAD:refs/heads/feat/i18n-yue
+```
+
+Then check that Unit Test is green on the new head. Read the live PR body. A saved copy of it fits the current strings; if the live body says that the wording still needs a check, remove that line. Mark the PR ready for review if it is still a draft.
 
 ### 5. Review fixes for the kasio pull requests
 
