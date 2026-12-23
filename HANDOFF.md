@@ -58,6 +58,7 @@ A new signature changes the head. Wait for Unit Test on the new head before you 
 |---|---|---|---|
 | 193 | `fix/keep-unread-alarms` | add `texts/fixes/unread-alarms/readback.patch` to the single commit, sign, push, check Unit Test, update the PR text | done: head d927d623, text updated |
 | 142 | `feat/i18n-yue` | re-sign the one commit, push, check Unit Test, mark the PR ready for review if it is a draft (see below) | done: head 0f7eb963, was not a draft |
+| 158 | `ci/speed-up-unit-test` | replace the PR description with `texts/updates/pr-158-body.md` (new timings). No code change, nothing to sign | to do |
 
 The patch applies on 348cd6db. On that branch:
 
@@ -82,6 +83,8 @@ git push --force-with-lease=feat/i18n-yue:48aadcfe049c096059eea6e47cf7c9fd8a5c30
 ```
 
 Then check that Unit Test is green on the new head. Read the live PR body. A saved copy of it fits the current strings; if the live body says that the wording still needs a check, remove that line. Mark the PR ready for review if it is still a draft.
+
+PR 158: the whole file is the body, it has no title line. Do not change the title. Keep any text that a bot added at the end of the live body.
 
 ### 5. Review fixes for the kasio pull requests
 
