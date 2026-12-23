@@ -26,6 +26,8 @@ Before you post, search upstream issues and PRs for a duplicate, and check that 
 | `texts/issues/ios-bluetooth-off.md` | done: issue 187 |
 | `texts/issues/watch-name-non-latin.md` | done: issue 188 |
 | `texts/issues/home-city-dst-flag.md` | done: issue 189 |
+| `texts/issues/reminder-title-unsupported-characters.md` | to do |
+| `texts/issues/nearby-devices-permission-crash.md` | to do |
 
 ### 3. Bug fixes (re-sign, post)
 
