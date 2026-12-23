@@ -1,0 +1,88 @@
+# Fork-only CI. This branch holds only our tooling, so no PR branch ever carries it.
+# Never open a PR from it. Start a run with check.sh (see README.md).
+name: "Fork checks"
+run-name: "${{ github.event.head_commit.message }}"
+
+on:
+  push:
+    branches: ['ci/fork-checks']
+    paths: ['request.txt']
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.read.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: read
+        run: |
+          matrix=$(grep -v -E '^[[:space:]]*(#|$)' request.txt | jq -R -s -c '{include: [split("\n")[] | select(length > 0) | split("|") | {ref: .[0], sha: .[1], runner: .[2], tasks: .[3], app: .[4]}]}')
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  check:
+    needs: plan
+    name: ${{ matrix.ref }} (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    # A newer request for the same branch stops the older one.
+    concurrency:
+      group: fork-checks-${{ matrix.ref }}-${{ matrix.runner }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.sha }}
+          fetch-depth: 0
+      # Upstream CI tests a pull request merged into main, so test the same thing.
+      - name: Merge upstream main
+        run: |
+          git fetch -q https://github.com/DinoLeung/skuare main
+          echo "Branch $(git rev-parse HEAD), upstream main $(git rev-parse FETCH_HEAD)"
+          git -c user.name=ci -c user.email=ci@example.invalid merge -q --no-edit FETCH_HEAD ||
+            { echo "::error::The branch does not merge cleanly into upstream main"; exit 1; }
+      - uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          # Every run is on this one branch, so later runs can restore what earlier ones saved.
+          cache-read-only: false
+      - uses: actions/cache@v6
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: konan-${{ runner.os }}-${{ runner.arch }}-
+      - name: Gradle
+        env:
+          TASKS: ${{ matrix.tasks }}
+        run: ./gradlew $TASKS --parallel --build-cache --continue
+      - name: Test counts
+        if: always()
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import collections, glob, xml.etree.ElementTree as ET
+          totals = collections.defaultdict(lambda: [0, 0, 0])
+          for f in glob.glob('**/build/test-results/**/*.xml', recursive=True):
+              s = ET.parse(f).getroot()
+              module, rest = f.split('build/test-results/')
+              key = module + rest.split('/')[0]
+              for i, a in enumerate(('tests', 'failures', 'skipped')):
+                  totals[key][i] += int(s.get(a, 0))
+          for k, v in sorted(totals.items()):
+              print(f'TESTS {k}: {v[0]} run, {v[1]} failed, {v[2]} skipped')
+          if not totals:
+              print('TESTS none')
+          PY
+      - name: Build the app (unsigned)
+        if: matrix.app == 'app'
+        run: >
+          xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Debug
+          -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build -quiet
