@@ -92,6 +92,11 @@ kotlin {
 		}
 
 		iosMain.dependencies {}
+
+		getByName("androidUnitTest").dependencies {
+			implementation("org.robolectric:robolectric:4.18.1")
+			implementation("androidx.compose.ui:ui-test-junit4:1.12.1")
+		}
 	}
 }
 
@@ -138,6 +143,7 @@ extensions.configure<ApplicationExtension> {
 			)
 		}
 	}
+	testOptions { unitTests.isIncludeAndroidResources = true }
 	compileOptions {
 		sourceCompatibility = JavaVersion.VERSION_11
 		targetCompatibility = JavaVersion.VERSION_11
@@ -146,6 +152,7 @@ extensions.configure<ApplicationExtension> {
 
 dependencies {
 	debugImplementation(libs.compose.ui.tooling)
+	debugImplementation("androidx.compose.ui:ui-test-manifest:1.12.1")
 
 	listOf("kspAndroid", "kspIosArm64", "kspIosSimulatorArm64").forEach {
 		add(it, libs.room.compiler)
