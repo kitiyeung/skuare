@@ -23,9 +23,9 @@ Before you post, search upstream issues and PRs for a duplicate, and check that 
 
 | Text | Status |
 |---|---|
-| `texts/issues/ios-bluetooth-off.md` | to do |
-| `texts/issues/watch-name-non-latin.md` | to do |
-| `texts/issues/home-city-dst-flag.md` | to do |
+| `texts/issues/ios-bluetooth-off.md` | done: issue 187 |
+| `texts/issues/watch-name-non-latin.md` | done: issue 188 |
+| `texts/issues/home-city-dst-flag.md` | done: issue 189 |
 
 More items can be added to this branch. Fetch it again before you start a new item.
 
