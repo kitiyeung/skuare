@@ -6,7 +6,7 @@ Four fixes, two branches changed, one more rebased. No new issue or PR. Every co
 |---|---|
 | build/kasio-module (#155) | amend the last commit with the three `module-*.patch` files |
 | build/kasio-ios-x64 (#156) | rebase only |
-| docs/kasio-0.1.0 (#158) | rebase, then amend with the two `docs-*.patch` files |
+| docs/kasio-0.1.0 (#153) | rebase, then amend with the two `docs-*.patch` files |
 
 The earlier branches (#149 to #152) do not change.
 
@@ -32,7 +32,7 @@ git checkout --detach origin/build/kasio-ios-x64
 git rebase --gpg-sign --onto "$MODULE" origin/build/kasio-module
 X64=$(git rev-parse HEAD)
 
-# 3. #158
+# 3. #153
 git checkout --detach origin/docs/kasio-0.1.0
 git rebase --gpg-sign --onto "$MODULE" origin/build/kasio-module
 git apply --index "$P"/docs-readme-example.patch "$P"/docs-abi-dump.patch
@@ -65,7 +65,7 @@ Then check that the Unit Test run is green on all three branches. No local Gradl
 
 ## PR text for #155
 
-Edit the live body: add these to the list under commit 3. #156 and #158 need no text change.
+Edit the live body: add these to the list under commit 3. #156 and #153 need no text change.
 
 - `kasio` has `api` for kotlinx-io, because `WatchNotConnectedException` is an `IOException`. Without it, common code in another project cannot catch this exception.
 - The byte helpers in `BytesConverter.kt` and `Preconditions.kt` are `internal`. The app does not use them.

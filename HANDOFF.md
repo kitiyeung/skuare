@@ -38,14 +38,14 @@ Each branch had a green Unit Test on its head before signing (2026-12-23). No bu
 | `fix/home-clock-time-order` | 542644d5 | `texts/fixes/home-clock/` | re-sign, duplicate search, post issue and PR | done: issue 190, PR 192 |
 | `fix/keep-unread-alarms` | 348cd6db | `texts/fixes/unread-alarms/` | re-sign, duplicate search, post issue and PR | done: issue 191, PR 193 |
 | `fix/reminder-title-error` | 8b8651ac | `texts/fixes/reminder-title/` | re-sign, duplicate search, post issue and PR | done: issue 194, PR 203 |
-| `fix/hand-adjustment-title` | ff8536dc | `texts/fixes/hand-adjustment-title/` | re-sign, duplicate search, post issue and PR | to do |
-| `fix/single-line-names` | bfebebf7 | `texts/fixes/single-line-names/` | re-sign, duplicate search, post issue and PR | to do |
-| `fix/reminder-recurrence-cut-off` | 4de7105a | `texts/fixes/reminder-recurrence/` | re-sign, duplicate search, post issue and PR | to do |
-| `fix/pinned-clock-accessibility` | 997cc257 | `texts/fixes/pinned-clock/` | re-sign, duplicate search, post issue and PR | to do |
-| `fix/pairing-no-watch-found` | 1349c21b | `texts/fixes/pairing-no-watch/` | re-sign, duplicate search, post issue and PR | to do |
-| `fix/menu-selected-state` | 3bf7201a | `texts/fixes/menu-selected-state/` | re-sign, duplicate search, post issue and PR | to do |
-| `fix/slider-field-large-text` | 1fbb9255 | `texts/fixes/slider-field-large-text/` | re-sign, duplicate search, post issue and PR | to do |
-| `fix/dialog-large-text` | d4ddc6ca | `texts/fixes/dialog-large-text/` | re-sign, duplicate search, post issue and PR | to do |
+| `fix/hand-adjustment-title` | 3f851477 | `texts/fixes/hand-adjustment-title/` | re-sign, duplicate search, post issue and PR | done: issue 209, PR 217 |
+| `fix/single-line-names` | aa6054a1 | `texts/fixes/single-line-names/` | re-sign, duplicate search, post issue and PR | done: issue 210, PR 218 |
+| `fix/reminder-recurrence-cut-off` | 74997197 | `texts/fixes/reminder-recurrence/` | re-sign, duplicate search, post issue and PR | done: issue 211, PR 219 |
+| `fix/pinned-clock-accessibility` | d96ef13d | `texts/fixes/pinned-clock/` | re-sign, duplicate search, post issue and PR | done: issue 212, PR 224 |
+| `fix/pairing-no-watch-found` | cf271183 | `texts/fixes/pairing-no-watch/` | re-sign, duplicate search, post issue and PR | done: issue 213, PR 220 |
+| `fix/menu-selected-state` | 3302839c | `texts/fixes/menu-selected-state/` | re-sign, duplicate search, post issue and PR | done: issue 214, PR 221 |
+| `fix/slider-field-large-text` | f7e83e5d | `texts/fixes/slider-field-large-text/` | re-sign, duplicate search, post issue and PR | done: issue 215, PR 222 |
+| `fix/dialog-large-text` | 9c504499 | `texts/fixes/dialog-large-text/` | re-sign, duplicate search, post issue and PR | done: issue 216, PR 223 |
 | `fix/calendar-landscape-scroll` | c08ab054 | `texts/fixes/calendar-landscape/` | re-sign, duplicate search, post issue and PR | to do |
 | `build/pin-release-actions` | ac87b0df | `texts/fixes/pin-release-actions/` | re-sign, duplicate search, post issue and PR | to do |
 
@@ -55,8 +55,8 @@ A new signature changes the head. Wait for Unit Test on the new head before you 
 
 | PR | Branch | Left to do | Status |
 |---|---|---|---|
-| 193 | `fix/keep-unread-alarms` | add `texts/fixes/unread-alarms/readback.patch` to the single commit, sign, push, check Unit Test, update the PR text | to do |
-| 142 | `feat/i18n-yue` | re-sign the one commit, push, check Unit Test, mark the PR ready for review if it is a draft (see below) | to do |
+| 193 | `fix/keep-unread-alarms` | add `texts/fixes/unread-alarms/readback.patch` to the single commit, sign, push, check Unit Test, update the PR text | done: head d927d623, text updated |
+| 142 | `feat/i18n-yue` | re-sign the one commit, push, check Unit Test, mark the PR ready for review if it is a draft (see below) | done: head 0f7eb963, was not a draft |
 
 The patch applies on 348cd6db. On that branch:
 
@@ -88,9 +88,9 @@ Follow `kasio-fixes/HANDOFF-KASIO.md`. It has the commands, the expected heads a
 
 | PR | Branch | Left to do | Status |
 |---|---|---|---|
-| 155 | `build/kasio-module` | apply the three `module-*` patches, amend the last commit, sign, push, update the PR text | to do |
-| 156 | `build/kasio-ios-x64` | rebase onto the new 155, sign, push | to do |
-| 158 | `docs/kasio-0.1.0` | rebase onto the new 155, apply the two `docs-*` patches, amend, sign, push | to do |
+| 155 | `build/kasio-module` | apply the three `module-*` patches, amend the last commit, sign, push, update the PR text | done: head d742b2cb, text updated |
+| 156 | `build/kasio-ios-x64` | rebase onto the new 155, sign, push | done: head c6561597 |
+| 153 | `docs/kasio-0.1.0` | rebase onto the new 155, apply the two `docs-*` patches, amend, sign, push | done: head f18eb221, base tip in the PR text updated |
 
 After the push, check that Unit Test is green on all three branches.
 
