@@ -181,6 +181,22 @@ class AlarmsScreenViewModelTest {
 	}
 
 	@Test
+	fun aSavedSnoozeAlarmIsNotLeftUnsavedWhenTheFirstAlarmCannotBeRead() = runTest {
+		watch.close()
+		watch = Watch.demo(DemoWatch().apply { erroredRequests = setOf(OpCode.ALARM_A) })
+		val viewModel = loadedViewModel()
+		val enable = !viewModel.uiState.value.savedSnoozeAlarm.enable
+
+		viewModel.onEvent(AlarmsUiEvent.SnoozeAlarmToggle(enable = enable))
+		viewModel.save()
+
+		// the watch has it, nothing is left to save
+		val state = viewModel.uiState.value
+		assertEquals(enable, state.savedSnoozeAlarm.enable)
+		assertFalse(state.hasUpdates)
+	}
+
+	@Test
 	fun aReplyToAlarmAKeepsAnUnsavedEditInAlarmB() = runTest {
 		val viewModel = loadedViewModel()
 		val saved = viewModel.uiState.value
