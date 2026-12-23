@@ -1,1 +1,2 @@
-# Written by check.sh.
+# ref|commit|runner|gradle tasks|app, requested 2026-12-23T09:34:19Z-6270
+fix/status-before-address|3f2d05ac5e1c616d67efa25225ed2c3b6af5b2f4|macos-26|allTests|app
