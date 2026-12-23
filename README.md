@@ -11,4 +11,7 @@ From any checkout of the fork, after the branch is pushed:
 - `ios`: also iOS simulator tests and an unsigned app build on an Apple silicon Mac.
 - `ios-intel`: also `:kasio:iosX64Test` on an Intel Mac (only for branches that have that target).
 
+Linux and iOS are separate runs. The Linux run is the result that counts; a Mac can take a long time to start.
+Rerun a Mac job that fails or is dropped.
+
 The branch is first merged into upstream main, as upstream's pull request CI does.

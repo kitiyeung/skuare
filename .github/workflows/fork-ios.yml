@@ -1,0 +1,17 @@
+# Linux and iOS are separate runs, so a wait for a Mac never holds back the Linux result.
+name: "Fork iOS checks"
+run-name: "Fork iOS checks: ${{ github.event.head_commit.message }}"
+
+on:
+  push:
+    branches: ['ci/fork-checks']
+    paths: ['ios-request.txt']
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    uses: ./.github/workflows/run-requests.yml
+    with:
+      file: ios-request.txt

@@ -12,10 +12,11 @@ fi
 
 # The same commands as upstream's Unit Test workflow, always.
 lines="$ref|$sha|ubuntu-latest|check allTests|-"
+ios=""
 for target in "$@"; do
 	case $target in
-		ios) lines+=$'\n'"$ref|$sha|macos-26|allTests|app" ;;
-		ios-intel) lines+=$'\n'"$ref|$sha|macos-15-intel|:kasio:iosX64Test|-" ;;
+		ios) ios+="$ref|$sha|macos-26|allTests|app"$'\n' ;;
+		ios-intel) ios+="$ref|$sha|macos-15-intel|:kasio:iosX64Test|-"$'\n' ;;
 		*) echo "Unknown target $target" >&2; exit 1 ;;
 	esac
 done
@@ -25,8 +26,13 @@ trap 'git worktree remove --force "$tmp/w" 2>/dev/null || true; rm -rf "$tmp"' E
 for _ in 1 2 3 4 5; do
 	git fetch -q origin ci/fork-checks
 	git worktree add -q --detach "$tmp/w" FETCH_HEAD
-	printf '# ref|commit|runner|gradle tasks|app, requested %s\n%s\n' "$(date -u +%FT%TZ)-$RANDOM" "$lines" >"$tmp/w/request.txt"
-	git -C "$tmp/w" commit -q -m "check $ref ${*:-}" -- request.txt
+	header="# ref|commit|runner|gradle tasks|app, requested $(date -u +%FT%TZ)-$RANDOM"
+	printf '%s\n%s\n' "$header" "$lines" >"$tmp/w/request.txt"
+	if [ -n "$ios" ]; then
+		printf '%s\n%s' "$header" "$ios" >"$tmp/w/ios-request.txt"
+	fi
+	git -C "$tmp/w" add -A
+	git -C "$tmp/w" commit -q -m "$ref ${*:-}"
 	if git -C "$tmp/w" push -q origin HEAD:ci/fork-checks; then
 		run=$(git -C "$tmp/w" rev-parse HEAD)
 		echo "Requested. Result:"
