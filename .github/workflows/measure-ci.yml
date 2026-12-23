@@ -1,0 +1,45 @@
+# Temporary timing experiment on the fork. Never part of a PR.
+name: "Measure CI"
+
+on:
+  push:
+    branches: ['claude/project-thread-dyetzh']
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    name: ${{ matrix.variant }} ${{ matrix.rep }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [today, pr158, seeded, pr158-seeded]
+        rep: [1, 2, 3]
+    env:
+      GRADLE_BUILD_ACTION_CACHE_KEY_PREFIX: measure-${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-disabled: ${{ matrix.variant == 'today' || matrix.variant == 'pr158' }}
+          cache-read-only: false
+      - name: Cache Kotlin/Native
+        if: startsWith(matrix.variant, 'pr158')
+        uses: actions/cache@v6
+        with:
+          path: ~/.konan
+          key: measure-konan-${{ matrix.variant }}-${{ hashFiles('gradle/libs.versions.toml') }}
+      - name: Upstream commands
+        if: ${{ !startsWith(matrix.variant, 'pr158') }}
+        run: |
+          ./gradlew check
+          ./gradlew allTests
+      - name: PR 158 commands
+        if: startsWith(matrix.variant, 'pr158')
+        run: ./gradlew check allTests --parallel --build-cache
