@@ -58,7 +58,7 @@ A new signature changes the head. Wait for Unit Test on the new head before you 
 |---|---|---|---|
 | 193 | `fix/keep-unread-alarms` | add `texts/fixes/unread-alarms/readback.patch` to the single commit, sign, push, check Unit Test, update the PR text | done: head d927d623, text updated |
 | 142 | `feat/i18n-yue` | re-sign the one commit, push, check Unit Test, mark the PR ready for review if it is a draft (see below) | done: head 0f7eb963, was not a draft |
-| 158 | `ci/speed-up-unit-test` | replace the PR description with `texts/updates/pr-158-body.md` (new timings). No code change, nothing to sign | to do |
+| 158 | `ci/speed-up-unit-test` | replace the PR description with `texts/updates/pr-158-body.md` (new timings). No code change, nothing to sign | done |
 
 The patch applies on 348cd6db. On that branch:
 
