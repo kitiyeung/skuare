@@ -48,6 +48,7 @@ Each branch had a green Unit Test on its head before signing (2026-12-23). No bu
 | `fix/dialog-large-text` | 9c504499 | `texts/fixes/dialog-large-text/` | re-sign, duplicate search, post issue and PR | done: issue 216, PR 223 |
 | `fix/calendar-landscape-scroll` | c08ab054 | `texts/fixes/calendar-landscape/` | re-sign, duplicate search, post issue and PR | to do |
 | `build/pin-release-actions` | ac87b0df | `texts/fixes/pin-release-actions/` | re-sign, duplicate search, post issue and PR | to do |
+| `fix/empty-ble-packet` | 9d4be83a | `texts/fixes/empty-ble-packet/` | re-sign, duplicate search, post issue and PR | to do |
 
 A new signature changes the head. Wait for Unit Test on the new head before you open the PR.
 
