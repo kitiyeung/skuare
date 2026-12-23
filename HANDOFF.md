@@ -12,10 +12,10 @@ Read `texts/ios-release/NOTES.md` first.
 
 | Branch | Texts | Left to do | Status |
 |---|---|---|---|
-| `build/ios-arm64-capability` | `texts/ios-release/arm64/` | combined Xcode build, check signature, duplicate search, post issue and PR | to do |
-| `build/ios-version-from-gradle` | `texts/ios-release/ios-version/` | combined Xcode build, check signature, duplicate search, post issue and PR | to do |
-| `feat/ios-permission-translations` | `texts/ios-release/permission-translations/` | reword to `chore:` and sign, combined Xcode build, duplicate search, post issue and PR | to do |
-| `fix/ios-apple-maps-link` | `texts/ios-release/maps-link/` | combined Xcode build, check signature, duplicate search, post issue and PR | to do |
+| `build/ios-arm64-capability` | `texts/ios-release/arm64/` | combined Xcode build, check signature, duplicate search, post issue and PR | done: issue 195, PR 196 |
+| `build/ios-version-from-gradle` | `texts/ios-release/ios-version/` | combined Xcode build, check signature, duplicate search, post issue and PR | done: issue 197, PR 198 |
+| `feat/ios-permission-translations` | `texts/ios-release/permission-translations/` | reword to `chore:` and sign, combined Xcode build, duplicate search, post issue and PR | done: issue 199, PR 200 |
+| `fix/ios-apple-maps-link` | `texts/ios-release/maps-link/` | combined Xcode build, check signature, duplicate search, post issue and PR | done: issue 201, PR 202 |
 
 ### 2. Issues that need no build (post the issue only)
 
@@ -35,7 +35,7 @@ Each branch had a green Unit Test on its head before signing (2026-12-23). No bu
 |---|---|---|---|---|
 | `fix/home-clock-time-order` | 542644d5 | `texts/fixes/home-clock/` | re-sign, duplicate search, post issue and PR | done: issue 190, PR 192 |
 | `fix/keep-unread-alarms` | 348cd6db | `texts/fixes/unread-alarms/` | re-sign, duplicate search, post issue and PR | done: issue 191, PR 193 |
-| `fix/reminder-title-error` | 9aeaa149 | `texts/fixes/reminder-title/` | re-sign, duplicate search, post issue and PR | to do |
+| `fix/reminder-title-error` | 8b8651ac | `texts/fixes/reminder-title/` | re-sign, duplicate search, post issue and PR | done: issue 194, PR 203 |
 
 A new signature changes the head. Wait for Unit Test on the new head before you open the PR.
 
