@@ -201,13 +201,19 @@ suspend fun Watch.readAlarms(): Result<AlarmsSettings> =
 		alarms.value.parseAlarmAPacket(alarmA).parseAlarmBPacket(alarmB)
 	}
 
-/** Writes both alarm packets, they hold every alarm and the hourly signal, then reads them back. */
+/**
+ * Writes the alarm packets, they hold every alarm and the hourly signal, then reads them back.
+ * A packet not yet read from the watch is not written: [alarmSettings] can't hold its values, so
+ * writing it would replace the alarms on the watch.
+ */
 suspend fun Watch.writeAlarms(alarmSettings: AlarmsSettings) =
 	writeThenRead(
 		what = "alarms",
 		write = {
-			write(alarmSettings.alarmAPacket)
-			write(alarmSettings.alarmBPacket)
+			val read = alarms.value
+			// each of these values comes from one packet only
+			if (read.hourlySignal != null) write(alarmSettings.alarmAPacket)
+			if (read.snoozeAlarm != null) write(alarmSettings.alarmBPacket)
 		},
 	) { readAlarms() }
 
