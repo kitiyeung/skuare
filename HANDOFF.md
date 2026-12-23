@@ -44,6 +44,7 @@ Each branch had a green Unit Test on its head before signing (2026-12-23). No bu
 | `fix/menu-selected-state` | 3bf7201a | `texts/fixes/menu-selected-state/` | re-sign, duplicate search, post issue and PR | to do |
 | `fix/slider-field-large-text` | 1fbb9255 | `texts/fixes/slider-field-large-text/` | re-sign, duplicate search, post issue and PR | to do |
 | `fix/dialog-large-text` | d4ddc6ca | `texts/fixes/dialog-large-text/` | re-sign, duplicate search, post issue and PR | to do |
+| `fix/calendar-landscape-scroll` | c08ab054 | `texts/fixes/calendar-landscape/` | re-sign, duplicate search, post issue and PR | to do |
 
 A new signature changes the head. Wait for Unit Test on the new head before you open the PR.
 
