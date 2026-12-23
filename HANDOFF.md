@@ -49,6 +49,7 @@ Each branch had a green Unit Test on its head before signing (2026-12-23). No bu
 | `fix/calendar-landscape-scroll` | 36175a2b | `texts/fixes/calendar-landscape/` | re-sign, duplicate search, post issue and PR | done: issue 227, PR 230 |
 | `build/pin-release-actions` | 9f703085 | `texts/fixes/pin-release-actions/` | re-sign, duplicate search, post issue and PR | done: issue 228, PR 231 |
 | `fix/empty-ble-packet` | 30032747 | `texts/fixes/empty-ble-packet/` | re-sign, duplicate search, post issue and PR | done: issue 229, PR 232 |
+| `fix/missing-bluetooth-permission-crash` | a7ab3d6c | `texts/fixes/missing-bluetooth-permission/` | re-sign, duplicate PR search, post the PR only: issue 226 is already open and the text names it | to do |
 
 A new signature changes the head. Wait for Unit Test on the new head before you open the PR.
 
