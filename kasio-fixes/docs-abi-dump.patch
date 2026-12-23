@@ -1,0 +1,82 @@
+diff --git a/kasio/api/android/kasio.api b/kasio/api/android/kasio.api
+index 53c1ff6..a772ce0 100644
+--- a/kasio/api/android/kasio.api
++++ b/kasio/api/android/kasio.api
+@@ -418,26 +418,6 @@ public final class xyz/d1n0/kasio/constant/WorldTimeZoneDataKt {
+ 	public static final fun getWorldTimezoneData ()Ljava/util/Map;
+ }
+ 
+-public final class xyz/d1n0/kasio/helper/BytesConverterKt {
+-	public static final fun fromBcdByte (Lkotlin/jvm/internal/IntCompanionObject;B)I
+-	public static final fun fromBcdByteArray (Lkotlinx/datetime/LocalDate$Companion;[B)Lkotlinx/datetime/LocalDate;
+-	public static final fun fromByteArray (Lkotlin/jvm/internal/DoubleCompanionObject;[B)D
+-	public static final fun fromByteArray (Lkotlin/time/Duration$Companion;[B)J
+-	public static final fun fromByteArray (Lkotlinx/datetime/LocalTime$Companion;[B)Lkotlinx/datetime/LocalTime;
+-	public static final fun fromCasioByte (Lkotlin/jvm/internal/CharCompanionObject;B)Ljava/lang/Character;
+-	public static final fun fromCasioByteArray (Lkotlin/jvm/internal/StringCompanionObject;[B)Ljava/lang/String;
+-	public static final fun fromLittleEndianByteArray (Lkotlin/jvm/internal/ShortCompanionObject;[B)S
+-	public static final fun toBcdByte (I)B
+-	public static final fun toBcdByteArray (Lkotlinx/datetime/LocalDate;)[B
+-	public static final fun toByteArray (D)[B
+-	public static final fun toByteArray (Lkotlinx/datetime/LocalDateTime;)[B
+-	public static final fun toByteArray (Lkotlinx/datetime/LocalTime;)[B
+-	public static final fun toByteArray-LRDsOJo (J)[B
+-	public static final fun toCasioByte (C)B
+-	public static final fun toCasioByteArray (Ljava/lang/String;)[B
+-	public static final fun toLittleEndianByteArray (S)[B
+-}
+-
+ public final class xyz/d1n0/kasio/helper/ListExtensionKt {
+ 	public static final fun replaceAt (Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;
+ }
+@@ -447,11 +427,6 @@ public final class xyz/d1n0/kasio/helper/LocalDateConverterKt {
+ 	public static final fun toMillis (Lkotlinx/datetime/LocalDate;)J
+ }
+ 
+-public final class xyz/d1n0/kasio/helper/PreconditionsKt {
+-	public static final fun requireIn (ILkotlin/ranges/IntRange;Lkotlin/jvm/functions/Function0;)I
+-	public static final fun requireOpCode ([BLxyz/d1n0/kasio/constant/OpCode;Ljava/lang/String;)V
+-}
+-
+ public final class xyz/d1n0/kasio/helper/RunSuspendCatchingKt {
+ 	public static final fun runSuspendCatching (Lkotlin/jvm/functions/Function0;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 	public static final fun throwIfCallerCancelled (Ljava/lang/Throwable;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+diff --git a/kasio/api/kasio.klib.api b/kasio/api/kasio.klib.api
+index 306e6e3..47c2d90 100644
+--- a/kasio/api/kasio.klib.api
++++ b/kasio/api/kasio.klib.api
+@@ -1437,34 +1437,15 @@ final val xyz.d1n0.kasio.constant/jisX0201CharsetByte // xyz.d1n0.kasio.constant
+ final val xyz.d1n0.kasio.constant/timezoneRadioIdData // xyz.d1n0.kasio.constant/timezoneRadioIdData|{}timezoneRadioIdData[0]
+     final fun <get-timezoneRadioIdData>(): kotlin.collections/Map<kotlin/Int, kotlin/Int> // xyz.d1n0.kasio.constant/timezoneRadioIdData.<get-timezoneRadioIdData>|<get-timezoneRadioIdData>(){}[0]
+ 
+-final fun (kotlin.time/Duration).xyz.d1n0.kasio.helper/toByteArray(): kotlin/ByteArray // xyz.d1n0.kasio.helper/toByteArray|toByteArray@kotlin.time.Duration(){}[0]
+ final fun (kotlin.time/Duration).xyz.d1n0.kasio.helper/toHHMMSSString(): kotlin/String // xyz.d1n0.kasio.helper/toHHMMSSString|toHHMMSSString@kotlin.time.Duration(){}[0]
+-final fun (kotlin.time/Duration.Companion).xyz.d1n0.kasio.helper/fromByteArray(kotlin/ByteArray): kotlin.time/Duration // xyz.d1n0.kasio.helper/fromByteArray|fromByteArray@kotlin.time.Duration.Companion(kotlin.ByteArray){}[0]
+ final fun (kotlin.time/Duration.Companion).xyz.d1n0.kasio.helper/fromHHMMSS(kotlin/String): kotlin.time/Duration // xyz.d1n0.kasio.helper/fromHHMMSS|fromHHMMSS@kotlin.time.Duration.Companion(kotlin.String){}[0]
+-final fun (kotlin/ByteArray).xyz.d1n0.kasio.helper/requireOpCode(xyz.d1n0.kasio.constant/OpCode, kotlin/String) // xyz.d1n0.kasio.helper/requireOpCode|requireOpCode@kotlin.ByteArray(xyz.d1n0.kasio.constant.OpCode;kotlin.String){}[0]
+-final fun (kotlin/Char).xyz.d1n0.kasio.helper/toCasioByte(): kotlin/Byte // xyz.d1n0.kasio.helper/toCasioByte|toCasioByte@kotlin.Char(){}[0]
+-final fun (kotlin/Char.Companion).xyz.d1n0.kasio.helper/fromCasioByte(kotlin/Byte): kotlin/Char? // xyz.d1n0.kasio.helper/fromCasioByte|fromCasioByte@kotlin.Char.Companion(kotlin.Byte){}[0]
+-final fun (kotlin/Double).xyz.d1n0.kasio.helper/toByteArray(): kotlin/ByteArray // xyz.d1n0.kasio.helper/toByteArray|toByteArray@kotlin.Double(){}[0]
+-final fun (kotlin/Double.Companion).xyz.d1n0.kasio.helper/fromByteArray(kotlin/ByteArray): kotlin/Double // xyz.d1n0.kasio.helper/fromByteArray|fromByteArray@kotlin.Double.Companion(kotlin.ByteArray){}[0]
+-final fun (kotlin/Int).xyz.d1n0.kasio.helper/toBcdByte(): kotlin/Byte // xyz.d1n0.kasio.helper/toBcdByte|toBcdByte@kotlin.Int(){}[0]
+-final fun (kotlin/Int.Companion).xyz.d1n0.kasio.helper/fromBcdByte(kotlin/Byte): kotlin/Int // xyz.d1n0.kasio.helper/fromBcdByte|fromBcdByte@kotlin.Int.Companion(kotlin.Byte){}[0]
+-final fun (kotlin/Short).xyz.d1n0.kasio.helper/toLittleEndianByteArray(): kotlin/ByteArray // xyz.d1n0.kasio.helper/toLittleEndianByteArray|toLittleEndianByteArray@kotlin.Short(){}[0]
+-final fun (kotlin/Short.Companion).xyz.d1n0.kasio.helper/fromLittleEndianByteArray(kotlin/ByteArray): kotlin/Short // xyz.d1n0.kasio.helper/fromLittleEndianByteArray|fromLittleEndianByteArray@kotlin.Short.Companion(kotlin.ByteArray){}[0]
+-final fun (kotlin/String).xyz.d1n0.kasio.helper/toCasioByteArray(): kotlin/ByteArray // xyz.d1n0.kasio.helper/toCasioByteArray|toCasioByteArray@kotlin.String(){}[0]
+-final fun (kotlin/String.Companion).xyz.d1n0.kasio.helper/fromCasioByteArray(kotlin/ByteArray): kotlin/String // xyz.d1n0.kasio.helper/fromCasioByteArray|fromCasioByteArray@kotlin.String.Companion(kotlin.ByteArray){}[0]
+-final fun (kotlinx.datetime/LocalDate).xyz.d1n0.kasio.helper/toBcdByteArray(): kotlin/ByteArray // xyz.d1n0.kasio.helper/toBcdByteArray|toBcdByteArray@kotlinx.datetime.LocalDate(){}[0]
+ final fun (kotlinx.datetime/LocalDate).xyz.d1n0.kasio.helper/toMillis(): kotlin/Long // xyz.d1n0.kasio.helper/toMillis|toMillis@kotlinx.datetime.LocalDate(){}[0]
+-final fun (kotlinx.datetime/LocalDate.Companion).xyz.d1n0.kasio.helper/fromBcdByteArray(kotlin/ByteArray): kotlinx.datetime/LocalDate // xyz.d1n0.kasio.helper/fromBcdByteArray|fromBcdByteArray@kotlinx.datetime.LocalDate.Companion(kotlin.ByteArray){}[0]
+ final fun (kotlinx.datetime/LocalDate.Companion).xyz.d1n0.kasio.helper/fromMillis(kotlin/Long): kotlinx.datetime/LocalDate // xyz.d1n0.kasio.helper/fromMillis|fromMillis@kotlinx.datetime.LocalDate.Companion(kotlin.Long){}[0]
+-final fun (kotlinx.datetime/LocalDateTime).xyz.d1n0.kasio.helper/toByteArray(): kotlin/ByteArray // xyz.d1n0.kasio.helper/toByteArray|toByteArray@kotlinx.datetime.LocalDateTime(){}[0]
+-final fun (kotlinx.datetime/LocalTime).xyz.d1n0.kasio.helper/toByteArray(): kotlin/ByteArray // xyz.d1n0.kasio.helper/toByteArray|toByteArray@kotlinx.datetime.LocalTime(){}[0]
+ final fun (kotlinx.datetime/LocalTime).xyz.d1n0.kasio.helper/toHHMMString(): kotlin/String // xyz.d1n0.kasio.helper/toHHMMString|toHHMMString@kotlinx.datetime.LocalTime(){}[0]
+-final fun (kotlinx.datetime/LocalTime.Companion).xyz.d1n0.kasio.helper/fromByteArray(kotlin/ByteArray): kotlinx.datetime/LocalTime // xyz.d1n0.kasio.helper/fromByteArray|fromByteArray@kotlinx.datetime.LocalTime.Companion(kotlin.ByteArray){}[0]
+ final fun (xyz.d1n0.kasio.model/Watch).xyz.d1n0.kasio.model/handAdjuster(): xyz.d1n0.kasio.model/HandAdjuster // xyz.d1n0.kasio.model/handAdjuster|handAdjuster@xyz.d1n0.kasio.model.Watch(){}[0]
+ final fun <#A: kotlin/Any?> (kotlin.collections/List<#A>).xyz.d1n0.kasio.helper/replaceAt(kotlin/Int, #A): kotlin.collections/List<#A> // xyz.d1n0.kasio.helper/replaceAt|replaceAt@kotlin.collections.List<0:0>(kotlin.Int;0:0){0§<kotlin.Any?>}[0]
+ final fun <#A: xyz.d1n0.kasio.model/Timezone> xyz.d1n0.kasio.helper/searchTimeZones(kotlin.collections/Collection<#A>, kotlin/String, kotlin.time/Instant = ..., xyz.d1n0.kasio.model/DstSettings = ..., kotlin.collections/Map<kotlin/Short, kotlin/String> = ...): kotlin.collections/List<#A> // xyz.d1n0.kasio.helper/searchTimeZones|searchTimeZones(kotlin.collections.Collection<0:0>;kotlin.String;kotlin.time.Instant;xyz.d1n0.kasio.model.DstSettings;kotlin.collections.Map<kotlin.Short,kotlin.String>){0§<xyz.d1n0.kasio.model.Timezone>}[0]
+ final fun xyz.d1n0.kasio.model/resolveWatchModel(kotlin/String?, xyz.d1n0.kasio.model/CustomWatchModel?): xyz.d1n0.kasio.model/WatchFeatures // xyz.d1n0.kasio.model/resolveWatchModel|resolveWatchModel(kotlin.String?;xyz.d1n0.kasio.model.CustomWatchModel?){}[0]
+-final inline fun (kotlin/Int).xyz.d1n0.kasio.helper/requireIn(kotlin.ranges/IntRange, kotlin/Function0<kotlin/Any>): kotlin/Int // xyz.d1n0.kasio.helper/requireIn|requireIn@kotlin.Int(kotlin.ranges.IntRange;kotlin.Function0<kotlin.Any>){}[0]
+ final suspend fun (xyz.d1n0.kasio.model/Watch).xyz.d1n0.kasio.model/adjustTime(kotlin.time/Duration = ...): kotlin/Result<kotlin/Unit> // xyz.d1n0.kasio.model/adjustTime|adjustTime@xyz.d1n0.kasio.model.Watch(kotlin.time.Duration){}[0]
+ final suspend fun (xyz.d1n0.kasio.model/Watch).xyz.d1n0.kasio.model/endClockUpdateSession() // xyz.d1n0.kasio.model/endClockUpdateSession|endClockUpdateSession@xyz.d1n0.kasio.model.Watch(){}[0]
+ final suspend fun (xyz.d1n0.kasio.model/Watch).xyz.d1n0.kasio.model/handlePacket(kotlin/ByteArray): kotlin/Any? // xyz.d1n0.kasio.model/handlePacket|handlePacket@xyz.d1n0.kasio.model.Watch(kotlin.ByteArray){}[0]

@@ -57,6 +57,18 @@ git push --force-with-lease
 
 The patch makes the text of PR 193 out of date. After Unit Test is green, replace the PR body with the body in `texts/fixes/unread-alarms/pr.md` (all lines after the title).
 
+### 5. Review fixes for the kasio pull requests
+
+Follow `kasio-fixes/HANDOFF-KASIO.md`. It has the commands, the expected heads and tree hashes, and the text to add to PR 155. No new issue or PR. PRs 149 to 152 do not change. If a branch head is not the one in that file, do not continue: the steps need a new rehearsal first.
+
+| PR | Branch | Left to do | Status |
+|---|---|---|---|
+| 155 | `build/kasio-module` | apply the three `module-*` patches, amend the last commit, sign, push, update the PR text | to do |
+| 156 | `build/kasio-ios-x64` | rebase onto the new 155, sign, push | to do |
+| 158 | `docs/kasio-0.1.0` | rebase onto the new 155, apply the two `docs-*` patches, amend, sign, push | to do |
+
+After the push, check that Unit Test is green on all three branches.
+
 More items can be added to this branch. Fetch it again before you start a new item.
 
 ## Posting rules

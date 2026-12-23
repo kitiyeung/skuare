@@ -1,0 +1,22 @@
+diff --git a/composeApp/src/commonMain/kotlin/xyz/d1n0/connection/WatchConnectionManager.kt b/composeApp/src/commonMain/kotlin/xyz/d1n0/connection/WatchConnectionManager.kt
+index 5ae8754..dcd32c5 100644
+--- a/composeApp/src/commonMain/kotlin/xyz/d1n0/connection/WatchConnectionManager.kt
++++ b/composeApp/src/commonMain/kotlin/xyz/d1n0/connection/WatchConnectionManager.kt
+@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.StateFlow
+ import kotlinx.coroutines.flow.first
+ import kotlinx.coroutines.sync.Mutex
+ import kotlinx.coroutines.sync.withLock
+-import xyz.d1n0.kasio.KasioLog
++import xyz.d1n0.Log
+ import xyz.d1n0.kasio.connection.ConnectionState
+ import xyz.d1n0.data.database.PairedWatch
+ import xyz.d1n0.data.database.knownAdvertisedName
+@@ -31,7 +31,7 @@ class WatchConnectionManager(
+ 	private val pairedWatchRepository: PairedWatchRepository? = null,
+ 	scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
+ ) {
+-	private val log = KasioLog
++	private val log = Log
+ 
+ 	// held around both connects, so only one watch is connected at a time
+ 	private val connecting = Mutex()

@@ -1,0 +1,33 @@
+diff --git a/kasio/CHANGELOG.md b/kasio/CHANGELOG.md
+index 38bdee3..f3b2033 100644
+--- a/kasio/CHANGELOG.md
++++ b/kasio/CHANGELOG.md
+@@ -7,7 +7,7 @@ All notable changes to kasio are listed here. kasio follows [Semantic Versioning
+ First release. kasio is source only: include this repository as a Gradle composite build or as a
+ git submodule.
+ 
+-- Scan for nearby watches with `WatchScanner`, and connect with `Watch`.
++- Scan for nearby watches with `Watch.scanner`, and connect with `Watch`.
+ - Read and write the watch settings: clock, home and world time zones, alarms, timer, reminders
+   and watch settings.
+ - Demo watch (`Watch.demo()`) for apps and tests, without a watch.
+diff --git a/kasio/README.md b/kasio/README.md
+index 27c2ae1..8935b65 100644
+--- a/kasio/README.md
++++ b/kasio/README.md
+@@ -41,12 +41,11 @@ implementation("xyz.d1n0:kasio")
+ 
+ ## Connect and read
+ 
+-Find a watch with `WatchScanner`, then connect to it with a `Watch`:
++Find a watch with `Watch.scanner`, then connect to it with a `Watch`:
+ 
+ ```kotlin
+-val scanner = WatchScanner()
+-scanner.advertisements.first().let { advertisement ->
+-	val watch = Watch(advertisement.peripheral())
++Watch.scanner.advertisements.first().let { advertisement ->
++	val watch = Watch(advertisement.peripheral(), advertisedName = advertisement.name)
+ 	watch.connect()
+ 	// Read or write settings here
+ 	watch.disconnect()
