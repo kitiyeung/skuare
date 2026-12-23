@@ -85,6 +85,22 @@ class DemoWatchTest {
 	}
 
 	@Test
+	fun savingANewHomeClockSendsItsTime() = runTest {
+		val demo = DemoWatch()
+		val watch = Watch.demo(demo).also { it.connect() }
+		// Hong Kong replaces Adelaide as the pinned clock, they are never at the same time
+		val swapped = watch.readClocks().getOrThrow().pin(1)
+
+		watch.writeClocksTimezones(swapped).getOrThrow()
+
+		val packet = assertNotNull(demo.reply(OpCode.CURRENT_TIME, position = null, clockCount = 6))
+		val expected = assertNotNull(swapped.pinnedClock).getCurrentDateTime()
+		// hour and minute, a minute may pass between writing the time and reading it here
+		val minutesApart = (expected.hour * 60 + expected.minute - packet[5] * 60 - packet[6]).mod(24 * 60)
+		assertTrue(minutesApart <= 1, "Sent ${packet.toHexString()}, expected $expected")
+	}
+
+	@Test
 	fun savedTimerIsReadBack() = runTest {
 		val watch = connectedDemo()
 		watch.requestTimer()
