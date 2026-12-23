@@ -1,0 +1,39 @@
+# Handoff: work that needs a Mac and posting
+
+This branch holds texts and a work list only. Do not open a pull request from it.
+
+Upstream is `DinoLeung/skuare`. Branches are on this fork. In each text file, the first line is the title and the rest is the body.
+
+## Work list
+
+### 1. iOS release changes (build, sign, post)
+
+Read `texts/ios-release/NOTES.md` first.
+
+| Branch | Texts | Left to do | Status |
+|---|---|---|---|
+| `build/ios-arm64-capability` | `texts/ios-release/arm64/` | combined Xcode build, check signature, duplicate search, post issue and PR | to do |
+| `build/ios-version-from-gradle` | `texts/ios-release/ios-version/` | combined Xcode build, check signature, duplicate search, post issue and PR | to do |
+| `feat/ios-permission-translations` | `texts/ios-release/permission-translations/` | reword to `chore:` and sign, combined Xcode build, duplicate search, post issue and PR | to do |
+| `fix/ios-apple-maps-link` | `texts/ios-release/maps-link/` | combined Xcode build, check signature, duplicate search, post issue and PR | to do |
+
+### 2. Issues that need no build (post the issue only)
+
+Before you post, search upstream issues and PRs for a duplicate, and check that upstream main did not change the code that the text names (checked at 0499c82).
+
+| Text | Status |
+|---|---|
+| `texts/issues/ios-bluetooth-off.md` | to do |
+| `texts/issues/watch-name-non-latin.md` | to do |
+| `texts/issues/home-city-dst-flag.md` | to do |
+
+More items can be added to this branch. Fetch it again before you start a new item.
+
+## Posting rules
+
+- For each change: one upstream issue, then one PR that says `Closes #N`. Replace `#ISSUE` in `pr.md` with that number.
+- One topic and one commit per PR. Follow upstream `CLAUDE.md` and `.coderabbit.yaml`.
+- Write in ASD Simplified Technical English. Post the text of the file and add nothing such as a footer. Commit messages have no trailers.
+- State only checks that ran. Replace each `XCODE-BUILD-TODO` line before you post.
+- Commits must be signed and show as Verified on GitHub.
+- When an item is posted, set its status to `done` with the issue and PR numbers, then commit and push this branch.
