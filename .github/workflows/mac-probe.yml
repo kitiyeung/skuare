@@ -1,0 +1,14 @@
+# Temporary: does any Mac runner start?
+name: "Mac probe"
+on:
+  push:
+    branches: ['ci/fork-checks']
+    paths: ['.github/workflows/mac-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - run: uname -m && xcodebuild -version
