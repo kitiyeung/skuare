@@ -26,8 +26,8 @@ Before you post, search upstream issues and PRs for a duplicate, and check that 
 | `texts/issues/ios-bluetooth-off.md` | done: issue 187 |
 | `texts/issues/watch-name-non-latin.md` | done: issue 188 |
 | `texts/issues/home-city-dst-flag.md` | done: issue 189 |
-| `texts/issues/reminder-title-unsupported-characters.md` | to do |
-| `texts/issues/nearby-devices-permission-crash.md` | to do |
+| `texts/issues/reminder-title-unsupported-characters.md` | done: issue 225 |
+| `texts/issues/nearby-devices-permission-crash.md` | done: issue 226 |
 
 ### 3. Bug fixes and other changes (re-sign, post)
 
@@ -46,9 +46,9 @@ Each branch had a green Unit Test on its head before signing (2026-12-23). No bu
 | `fix/menu-selected-state` | 3302839c | `texts/fixes/menu-selected-state/` | re-sign, duplicate search, post issue and PR | done: issue 214, PR 221 |
 | `fix/slider-field-large-text` | f7e83e5d | `texts/fixes/slider-field-large-text/` | re-sign, duplicate search, post issue and PR | done: issue 215, PR 222 |
 | `fix/dialog-large-text` | 9c504499 | `texts/fixes/dialog-large-text/` | re-sign, duplicate search, post issue and PR | done: issue 216, PR 223 |
-| `fix/calendar-landscape-scroll` | c08ab054 | `texts/fixes/calendar-landscape/` | re-sign, duplicate search, post issue and PR | to do |
-| `build/pin-release-actions` | ac87b0df | `texts/fixes/pin-release-actions/` | re-sign, duplicate search, post issue and PR | to do |
-| `fix/empty-ble-packet` | 9d4be83a | `texts/fixes/empty-ble-packet/` | re-sign, duplicate search, post issue and PR | to do |
+| `fix/calendar-landscape-scroll` | 36175a2b | `texts/fixes/calendar-landscape/` | re-sign, duplicate search, post issue and PR | done: issue 227, PR 230 |
+| `build/pin-release-actions` | 9f703085 | `texts/fixes/pin-release-actions/` | re-sign, duplicate search, post issue and PR | done: issue 228, PR 231 |
+| `fix/empty-ble-packet` | 30032747 | `texts/fixes/empty-ble-packet/` | re-sign, duplicate search, post issue and PR | done: issue 229, PR 232 |
 
 A new signature changes the head. Wait for Unit Test on the new head before you open the PR.
 

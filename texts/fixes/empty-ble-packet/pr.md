@@ -13,5 +13,5 @@ Closes #ISSUE
 
 ## Notes for the reviewer
 
-- #149 to #158 move `WatchExtensions.kt` to the `kasio` module. Git applies the source change to the new path. The test does not move correctly: it must go to `kasio/src/commonTest` with the package `xyz.d1n0.kasio.model`, and the Koin setup is then not necessary.
+- #155 moves `WatchExtensions.kt` to the `kasio` module. Git applies the source change to the new path. The test does not move correctly: it must go to `kasio/src/commonTest` with the package `xyz.d1n0.kasio.model`, and the Koin setup is then not necessary.
 - Not tested on a watch.
