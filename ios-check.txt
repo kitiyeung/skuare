@@ -1,0 +1,7 @@
+# One line per check: ref | runner | gradle tasks | app (build the iOS app) or -
+# Edit, commit and push to this branch to run. The ref is a branch or full SHA of this fork.
+0499c820144159b86e489afe9e93b883cf4d1a44|macos-26|allTests|app
+chore/ios-find-phone-compile-only|macos-26|:composeApp:compileKotlinIosArm64 allTests|app
+fix/duration-field-typing|macos-26|allTests|app
+build/kasio-ios-x64|macos-26|:kasio:iosSimulatorArm64Test|-
+build/kasio-ios-x64|macos-15-intel|:kasio:iosX64Test|-

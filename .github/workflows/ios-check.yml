@@ -1,0 +1,78 @@
+# Fork-only tooling. This branch holds nothing but this workflow and ios-check.txt,
+# so no PR branch ever carries it. Never open a PR from this branch.
+name: "iOS check"
+
+on:
+  push:
+    branches: ['ci/ios-check']
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.read.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: read
+        run: |
+          matrix=$(grep -v -E '^[[:space:]]*(#|$)' ios-check.txt | jq -R -s -c '{include: [split("\n")[] | select(length > 0) | split("|") | map(gsub("^ +| +$"; "")) | {ref: .[0], runner: .[1], tasks: .[2], app: .[3]}]}')
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  check:
+    needs: plan
+    name: ${{ matrix.ref }} (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.ref }}
+      - name: Versions
+        run: |
+          git log -1 --format='Commit %H %s'
+          uname -m
+          xcodebuild -version
+      - uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          # Every run is on this one branch, so later runs can restore what earlier ones saved.
+          cache-read-only: false
+      - uses: actions/cache@v6
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: konan-${{ runner.os }}-${{ runner.arch }}-
+      - name: Gradle
+        env:
+          TASKS: ${{ matrix.tasks }}
+        run: ./gradlew $TASKS --parallel --build-cache --continue
+      - name: Test counts
+        if: always()
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import collections, glob, xml.etree.ElementTree as ET
+          totals = collections.defaultdict(lambda: [0, 0, 0])
+          for f in glob.glob('**/build/test-results/**/*.xml', recursive=True):
+              s = ET.parse(f).getroot()
+              key = f.split('/build/test-results/')[0] + ' ' + f.split('/build/test-results/')[1].split('/')[0]
+              for i, a in enumerate(('tests', 'failures', 'skipped')):
+                  totals[key][i] += int(s.get(a, 0))
+          for k, v in sorted(totals.items()):
+              print(f'TESTS {k}: {v[0]} run, {v[1]} failed, {v[2]} skipped')
+          if not totals:
+              print('TESTS none')
+          PY
+      - name: Build the app (unsigned)
+        if: matrix.app == 'app'
+        run: >
+          xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Debug
+          -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build -quiet
