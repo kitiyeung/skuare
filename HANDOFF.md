@@ -29,12 +29,13 @@ Before you post, search upstream issues and PRs for a duplicate, and check that 
 
 ### 3. Bug fixes (re-sign, post)
 
-Both branches had a green Unit Test on the head shown (2026-12-23). No build on a Mac is necessary.
+Each branch had a green Unit Test on its head before signing (2026-12-23). No build on a Mac is necessary.
 
 | Branch | Head | Texts | Left to do | Status |
 |---|---|---|---|---|
 | `fix/home-clock-time-order` | 542644d5 | `texts/fixes/home-clock/` | re-sign, duplicate search, post issue and PR | done: issue 190, PR 192 |
 | `fix/keep-unread-alarms` | 348cd6db | `texts/fixes/unread-alarms/` | re-sign, duplicate search, post issue and PR | done: issue 191, PR 193 |
+| `fix/reminder-title-error` | 9aeaa149 | `texts/fixes/reminder-title/` | re-sign, duplicate search, post issue and PR | to do |
 
 A new signature changes the head. Wait for Unit Test on the new head before you open the PR.
 
