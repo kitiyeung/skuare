@@ -2,7 +2,7 @@
 
 Open pull requests by kitiyeung on DinoLeung/skuare, exported on 2026-12-23. `old/<number>.md` is the exact live body. Put the new body in `new/<number>.md`: the whole body, with no title line.
 
-46 pull requests: 8 already follow the template, 38 do not. None is refreshed yet.
+46 pull requests: 8 already follow the template, 38 do not. The other 38 were refreshed on 2026-12-23 with the bodies in `new/`.
 
 - Hidden header "yes": the body starts with a `claude-projects-attribution` comment. Keep it as the first line until Kit decides about it. Do not add it to other bodies.
 - CodeRabbit block "yes": the body ends with an auto-generated block. Copy it to the end of the new body without changes.
