@@ -29,7 +29,7 @@ Before you post, search upstream issues and PRs for a duplicate, and check that 
 | `texts/issues/reminder-title-unsupported-characters.md` | to do |
 | `texts/issues/nearby-devices-permission-crash.md` | to do |
 
-### 3. Bug fixes (re-sign, post)
+### 3. Bug fixes and other changes (re-sign, post)
 
 Each branch had a green Unit Test on its head before signing (2026-12-23). No build on a Mac is necessary.
 
@@ -47,6 +47,7 @@ Each branch had a green Unit Test on its head before signing (2026-12-23). No bu
 | `fix/slider-field-large-text` | 1fbb9255 | `texts/fixes/slider-field-large-text/` | re-sign, duplicate search, post issue and PR | to do |
 | `fix/dialog-large-text` | d4ddc6ca | `texts/fixes/dialog-large-text/` | re-sign, duplicate search, post issue and PR | to do |
 | `fix/calendar-landscape-scroll` | c08ab054 | `texts/fixes/calendar-landscape/` | re-sign, duplicate search, post issue and PR | to do |
+| `build/pin-release-actions` | ac87b0df | `texts/fixes/pin-release-actions/` | re-sign, duplicate search, post issue and PR | to do |
 
 A new signature changes the head. Wait for Unit Test on the new head before you open the PR.
 
