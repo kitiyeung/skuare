@@ -39,6 +39,23 @@ Each branch had a green Unit Test on its head before signing (2026-12-23). No bu
 
 A new signature changes the head. Wait for Unit Test on the new head before you open the PR.
 
+### 4. Changes to open pull requests
+
+| PR | Branch | Left to do | Status |
+|---|---|---|---|
+| 193 | `fix/keep-unread-alarms` | add `texts/fixes/unread-alarms/readback.patch` to the single commit, sign, push, check Unit Test, update the PR text | to do |
+
+The patch applies on 348cd6db. On that branch:
+
+```
+git fetch origin handoff
+git show origin/handoff:texts/fixes/unread-alarms/readback.patch | git apply --index
+git commit --amend --no-edit -S
+git push --force-with-lease
+```
+
+The patch makes the text of PR 193 out of date. After Unit Test is green, replace the PR body with the body in `texts/fixes/unread-alarms/pr.md` (all lines after the title).
+
 More items can be added to this branch. Fetch it again before you start a new item.
 
 ## Posting rules

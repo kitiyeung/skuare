@@ -1,0 +1,49 @@
+diff --git a/composeApp/src/commonMain/kotlin/xyz/d1n0/lib/model/WatchExtensions.kt b/composeApp/src/commonMain/kotlin/xyz/d1n0/lib/model/WatchExtensions.kt
+index 27147c4..54b1036 100644
+--- a/composeApp/src/commonMain/kotlin/xyz/d1n0/lib/model/WatchExtensions.kt
++++ b/composeApp/src/commonMain/kotlin/xyz/d1n0/lib/model/WatchExtensions.kt
+@@ -192,13 +192,14 @@ suspend fun Watch.requestAlarms() {
+ 
+ /**
+  * Requests both alarm packets like [requestAlarms] and waits for the replies. Fails if one doesn't
+- * parse, see [read].
++ * arrive or parse, see [read]. The second is requested even if the first fails, so [Watch.alarms]
++ * still gets it.
+  */
+ suspend fun Watch.readAlarms(): Result<AlarmsSettings> =
+ 	runSuspendCatching {
+-		val alarmA = query(OpCode.ALARM_A)
++		val alarmA = runSuspendCatching { query(OpCode.ALARM_A) }
+ 		val alarmB = query(OpCode.ALARM_B)
+-		alarms.value.parseAlarmAPacket(alarmA).parseAlarmBPacket(alarmB)
++		alarms.value.parseAlarmAPacket(alarmA.getOrThrow()).parseAlarmBPacket(alarmB)
+ 	}
+ 
+ /**
+diff --git a/composeApp/src/commonTest/kotlin/xyz/d1n0/ui/screen/alarms/AlarmsScreenViewModelTest.kt b/composeApp/src/commonTest/kotlin/xyz/d1n0/ui/screen/alarms/AlarmsScreenViewModelTest.kt
+index fbe605e..949ca49 100644
+--- a/composeApp/src/commonTest/kotlin/xyz/d1n0/ui/screen/alarms/AlarmsScreenViewModelTest.kt
++++ b/composeApp/src/commonTest/kotlin/xyz/d1n0/ui/screen/alarms/AlarmsScreenViewModelTest.kt
+@@ -180,6 +180,22 @@ class AlarmsScreenViewModelTest {
+ 		assertEquals(!saved.savedSnoozeAlarm.enable, watch.alarms.value.snoozeAlarm?.enable)
+ 	}
+ 
++	@Test
++	fun aSavedSnoozeAlarmIsNotLeftUnsavedWhenTheFirstAlarmCannotBeRead() = runTest {
++		watch.close()
++		watch = Watch.demo(DemoWatch().apply { erroredRequests = setOf(OpCode.ALARM_A) })
++		val viewModel = loadedViewModel()
++		val enable = !viewModel.uiState.value.savedSnoozeAlarm.enable
++
++		viewModel.onEvent(AlarmsUiEvent.SnoozeAlarmToggle(enable = enable))
++		viewModel.save()
++
++		// the watch has it, nothing is left to save
++		val state = viewModel.uiState.value
++		assertEquals(enable, state.savedSnoozeAlarm.enable)
++		assertFalse(state.hasUpdates)
++	}
++
+ 	@Test
+ 	fun aReplyToAlarmAKeepsAnUnsavedEditInAlarmB() = runTest {
+ 		val viewModel = loadedViewModel()
