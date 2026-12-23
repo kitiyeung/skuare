@@ -53,9 +53,10 @@ fun DurationTextInput(
 	}
 
 	LaunchedEffect(duration) {
+		val text = durationFieldText(textFieldValue.text, duration)
 		textFieldValue = textFieldValue.copy(
-			text = duration.toHHMMSSString(),
-			selection = TextRange(duration.toHHMMSSString().length)
+			text = text,
+			selection = TextRange(text.length)
 		)
 		onDurationChange(duration)
 	}
@@ -63,8 +64,7 @@ fun DurationTextInput(
 	OutlinedTextField(
 		value = textFieldValue,
 		onValueChange = { input ->
-			val raw =
-				input.text.filter { it.isDigit() }.trimStart { it == '0' }.take(6).padStart(6, '0')
+			val raw = durationDigits(input.text)
 			val newDuration = Duration.fromHHMMSS(raw)
 			textFieldValue = input.copy(
 				text = raw,
@@ -83,6 +83,17 @@ fun DurationTextInput(
 		modifier = modifier
 	)
 }
+
+/** The field's six HHMMSS digits after an edit, filled from the right. */
+internal fun durationDigits(input: String): String =
+	input.filter { it.isDigit() }.trimStart { it == '0' }.take(6).padStart(6, '0')
+
+/**
+ * The text for [duration]. [current] stays when it already means the same length, so typed digits
+ * such as 60 seconds don't turn into 1 minute before the next digit.
+ */
+internal fun durationFieldText(current: String, duration: Duration): String =
+	if (Duration.fromHHMMSS(current) == duration) current else duration.toHHMMSSString()
 
 private class MaskVisualTransformation : VisualTransformation {
 	private val mask = "##h ##m ##s"
