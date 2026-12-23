@@ -33,8 +33,8 @@ Both branches had a green Unit Test on the head shown (2026-12-23). No build on 
 
 | Branch | Head | Texts | Left to do | Status |
 |---|---|---|---|---|
-| `fix/home-clock-time-order` | cb598590 | `texts/fixes/home-clock/` | re-sign, duplicate search, post issue and PR | to do |
-| `fix/keep-unread-alarms` | 425aa7ba | `texts/fixes/unread-alarms/` | re-sign, duplicate search, post issue and PR | to do |
+| `fix/home-clock-time-order` | 542644d5 | `texts/fixes/home-clock/` | re-sign, duplicate search, post issue and PR | done: issue 190, PR 192 |
+| `fix/keep-unread-alarms` | 348cd6db | `texts/fixes/unread-alarms/` | re-sign, duplicate search, post issue and PR | done: issue 191, PR 193 |
 
 A new signature changes the head. Wait for Unit Test on the new head before you open the PR.
 
