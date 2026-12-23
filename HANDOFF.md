@@ -39,6 +39,8 @@ Each branch had a green Unit Test on its head before signing (2026-12-23). No bu
 | `fix/hand-adjustment-title` | ff8536dc | `texts/fixes/hand-adjustment-title/` | re-sign, duplicate search, post issue and PR | to do |
 | `fix/single-line-names` | bfebebf7 | `texts/fixes/single-line-names/` | re-sign, duplicate search, post issue and PR | to do |
 | `fix/reminder-recurrence-cut-off` | 4de7105a | `texts/fixes/reminder-recurrence/` | re-sign, duplicate search, post issue and PR | to do |
+| `fix/pinned-clock-accessibility` | 997cc257 | `texts/fixes/pinned-clock/` | re-sign, duplicate search, post issue and PR | to do |
+| `fix/pairing-no-watch-found` | 1349c21b | `texts/fixes/pairing-no-watch/` | re-sign, duplicate search, post issue and PR | to do |
 
 A new signature changes the head. Wait for Unit Test on the new head before you open the PR.
 
