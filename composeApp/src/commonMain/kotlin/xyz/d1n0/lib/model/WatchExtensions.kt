@@ -192,13 +192,14 @@ suspend fun Watch.requestAlarms() {
 
 /**
  * Requests both alarm packets like [requestAlarms] and waits for the replies. Fails if one doesn't
- * parse, see [read].
+ * arrive or parse, see [read]. The second is requested even if the first fails, so [Watch.alarms]
+ * still gets it.
  */
 suspend fun Watch.readAlarms(): Result<AlarmsSettings> =
 	runSuspendCatching {
-		val alarmA = query(OpCode.ALARM_A)
+		val alarmA = runSuspendCatching { query(OpCode.ALARM_A) }
 		val alarmB = query(OpCode.ALARM_B)
-		alarms.value.parseAlarmAPacket(alarmA).parseAlarmBPacket(alarmB)
+		alarms.value.parseAlarmAPacket(alarmA.getOrThrow()).parseAlarmBPacket(alarmB)
 	}
 
 /**
