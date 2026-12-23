@@ -84,5 +84,3 @@ enum class WatchModel(
 			name?.removeSuffix("#")?.substringAfterLast(' ')?.let { models[it] }
 	}
 }
-
-internal const val CI_TIMING_MARKER = 2
