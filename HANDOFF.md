@@ -27,6 +27,17 @@ Before you post, search upstream issues and PRs for a duplicate, and check that 
 | `texts/issues/watch-name-non-latin.md` | done: issue 188 |
 | `texts/issues/home-city-dst-flag.md` | done: issue 189 |
 
+### 3. Bug fixes (re-sign, post)
+
+Both branches had a green Unit Test on the head shown (2026-12-23). No build on a Mac is necessary.
+
+| Branch | Head | Texts | Left to do | Status |
+|---|---|---|---|---|
+| `fix/home-clock-time-order` | cb598590 | `texts/fixes/home-clock/` | re-sign, duplicate search, post issue and PR | to do |
+| `fix/keep-unread-alarms` | 425aa7ba | `texts/fixes/unread-alarms/` | re-sign, duplicate search, post issue and PR | to do |
+
+A new signature changes the head. Wait for Unit Test on the new head before you open the PR.
+
 More items can be added to this branch. Fetch it again before you start a new item.
 
 ## Posting rules
