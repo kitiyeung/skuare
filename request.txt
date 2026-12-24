@@ -1,2 +1,2 @@
-# ref|commit|runner|gradle tasks|app, requested 2026-12-24T09:01:40Z-20204
-tmp/kasio-3-api|851cb4c7f6be33a318cc375c3c629c9846c8c9c6|ubuntu-latest|check allTests|-
+# ref|commit|runner|gradle tasks|app, requested 2026-12-24T09:01:43Z-4691
+tmp/kasio-4-wrap|5b54bc231662555eafca8bfb68f15f07af5bedf9|ubuntu-latest|check allTests|-
