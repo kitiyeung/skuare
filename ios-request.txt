@@ -1,2 +1,2 @@
-# ref|commit|runner|gradle tasks|app, requested 2026-12-24T09:01:50Z-19782
-tmp/kasio-6-docs|08ecd43603b92a7e829ff3a41a911088ad41c974|macos-26|allTests|app
+# ref|commit|runner|gradle tasks|app, requested 2026-12-24T09:03:37Z-16244
+tmp/kasio-stack/7-ios-x64|9ceebd8f00337e39326bfd6dfa21ff49c8174fbe|macos-15-intel|:kasio:iosX64Test|-
