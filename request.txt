@@ -1,2 +1,2 @@
-# ref|commit|runner|gradle tasks|app, requested 2026-12-24T09:02:42Z-30764
-fix/reminder-title-unsupported|f41d26a222f61cff4ad6128ce52ed35cc478dc9a|ubuntu-latest|check allTests|-
+# ref|commit|runner|gradle tasks|app, requested 2026-12-24T09:03:34Z-30935
+tmp/kasio-stack/2-manager|72183fd51f8526d05ea8bc320b6f680d18484a43|ubuntu-latest|check allTests|-
