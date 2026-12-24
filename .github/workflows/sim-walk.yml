@@ -43,7 +43,10 @@ jobs:
           path: ~/.konan
           key: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml') }}
           restore-keys: konan-${{ runner.os }}-${{ runner.arch }}-
-      - run: ./gradlew :composeApp:iosSimulatorArm64Test --tests '*IosLocaleFormatterTest*' --build-cache -i | grep -E "IosLocaleFormatter|BUILD|error|e: |FAILED|expected" 
+      - name: Locale formatter tests
+        run: |
+          set -o pipefail
+          ./gradlew :composeApp:iosSimulatorArm64Test --tests '*IosLocaleFormatterTest*' --build-cache -i 2>&1 | tee gradle.log | grep -E "IosLocaleFormatter|BUILD|error|e: |FAILED|expected"
   walk:
     needs: build
     runs-on: macos-26
