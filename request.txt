@@ -1,2 +1,2 @@
-# ref|commit|runner|gradle tasks|app, requested 2026-12-24T08:56:45Z-20660
-tmp/kasio-3-api|88f59fdab4d63bade207b1af4d7183134bfd4dda|ubuntu-latest|check allTests|-
+# ref|commit|runner|gradle tasks|app, requested 2026-12-24T09:01:06Z-32348
+fix/press-during-location-save|468b377452e70fd7ccc7da897397327c454de352|ubuntu-latest|check allTests|-
