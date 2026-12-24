@@ -1,0 +1,12 @@
+name: Walk
+options: { deploymentTarget: { iOS: "18.0" } }
+targets:
+  Walk:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [WalkTests.swift]
+    settings:
+      GENERATE_INFOPLIST_FILE: YES
+      PRODUCT_BUNDLE_IDENTIFIER: ci.skuare.walk
+      SWIFT_VERSION: "5.0"
+    scheme: { testTargets: [Walk] }

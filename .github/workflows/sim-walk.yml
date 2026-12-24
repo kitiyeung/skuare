@@ -1,0 +1,84 @@
+# Fork-only, throwaway: runs the iOS app in the simulator with the demo watch. Never a PR.
+name: "iOS simulator walk"
+on:
+  push:
+    branches: ['local/project-thread-g9hm4n']
+permissions: { contents: read }
+concurrency: { group: sim-walk, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v6
+        with: { cache-read-only: false }
+      - uses: actions/cache@v6
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: konan-${{ runner.os }}-${{ runner.arch }}-
+      - name: Build the app and the walk for the simulator
+        run: |
+          brew install xcodegen
+          xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath dd ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build -quiet
+          (cd ci-sim && xcodegen -q)
+          xcodebuild -project ci-sim/Walk.xcodeproj -scheme Walk -destination 'generic/platform=iOS Simulator' -derivedDataPath ddw ARCHS=arm64 build-for-testing -quiet
+          mkdir out && cp -R dd/Build/Products/Debug-iphonesimulator/*.app out/ && cp -R ddw/Build/Products out/walk
+          ls -R out | head -40; tar czf out.tgz out
+      - uses: actions/upload-artifact@v6
+        with: { name: build, path: out.tgz, retention-days: 3 }
+  tests:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v6
+      - uses: actions/cache/restore@v6
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: konan-${{ runner.os }}-${{ runner.arch }}-
+      - run: ./gradlew :composeApp:iosSimulatorArm64Test --tests '*IosLocaleFormatterTest*' --build-cache -i | grep -E "IosLocaleFormatter|BUILD|error|e: |FAILED|expected" 
+  walk:
+    needs: build
+    runs-on: macos-26
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { group: 'en-us en-gb', style: light }
+          - { group: 'en-large de', style: dark }
+          - { group: 'zh-hant-hk zh-hant-tw zh-hans-cn', style: light }
+          - { group: 'yue id', style: light }
+          - { group: 'th nb pt-br', style: light }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { name: build }
+      - name: Walk
+        run: |
+          tar xzf out.tgz
+          mkdir -p "$PWD/shots"
+          python3 ci-sim/configs.py '${{ matrix.group }}' "$PWD/strings.json"
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print([d['udid'] for r in json.load(sys.stdin)['devices'].items() if 'iOS' in r[0] for d in r[1] if d['name'].startswith('iPhone')][-1])")
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl ui "$UDID" appearance ${{ matrix.style }}
+          APP=$(ls -d out/*.app); xcrun simctl install "$UDID" "$APP"
+          export TEST_RUNNER_APP_ID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")
+          export TEST_RUNNER_OUT="$PWD/shots" TEST_RUNNER_STRINGS="$PWD/strings.json"
+          START=$(date '+%Y-%m-%d %H:%M:%S')
+          set +e
+          xcodebuild test-without-building -xctestrun $(ls out/walk/*.xctestrun) -destination "id=$UDID" 2>&1 | grep -E "WALK|error:|Test Case|\*\*"
+          code=${PIPESTATUS[0]}
+          cp ~/Library/Logs/DiagnosticReports/*.ips shots/ 2>/dev/null
+          xcrun simctl spawn "$UDID" log show --start "$START" --style compact --predicate 'process == "skuare" AND (messageType >= 16 OR subsystem == "")' > shots/app.log 2>/dev/null
+          exit $code
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with: { name: "shots-${{ strategy.job-index }}", path: shots, retention-days: 7 }
