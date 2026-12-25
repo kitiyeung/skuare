@@ -1,2 +1,2 @@
-# ref|commit|runner|gradle tasks|app, requested 2026-12-25T00:17:21Z-90
-tmp/kasio-stack/1-logger|98ddb9fb583bac5c88a6ca319a508d059c652591|ubuntu-latest|check allTests|-
+# ref|commit|runner|gradle tasks|app, requested 2026-12-25T00:17:24Z-4563
+tmp/kasio-stack/2-manager|997228aec2df5d335b599951394f7b24fe9c9b28|ubuntu-latest|check allTests|-
