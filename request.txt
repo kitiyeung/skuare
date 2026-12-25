@@ -1,2 +1,2 @@
-# ref|commit|runner|gradle tasks|app, requested 2026-12-25T00:14:31Z-1555
-fix/press-during-location-save|844040141349d019aecc543e450e2e8e4f2d496c|ubuntu-latest|check allTests|-
+# ref|commit|runner|gradle tasks|app, requested 2026-12-25T00:17:02Z-14308
+fix/forget-while-connecting|ce9b4e2846f87218ab4cae7e8987c0ba4575ba3d|ubuntu-latest|check allTests|-
