@@ -1,2 +1,2 @@
-# ref|commit|runner|gradle tasks|app, requested 2026-12-25T02:02:14Z-14440
-refactor/read-only-reminder-dates|934c9a728351f925c503accd20e2fa564c46d30f|ubuntu-latest|check allTests|-
+# ref|commit|runner|gradle tasks|app, requested 2026-12-25T02:02:19Z-22061
+fix/connect-reason-firmware-update|34f0a2d3c67cd96afa994ca84c9dbdd63ad01c75|ubuntu-latest|check allTests|-
