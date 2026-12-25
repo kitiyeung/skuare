@@ -1,2 +1,2 @@
-# ref|commit|runner|gradle tasks|app, requested 2026-12-25T00:20:05Z-12658
-tmp/kasio-stack/7-ios-x64|5945c647e10948745bbd4ca64e228f81956e51f4|ubuntu-latest|check allTests|-
+# ref|commit|runner|gradle tasks|app, requested 2026-12-25T00:21:03Z-32231
+fix/reminder-title-unsupported|56548f0697d7fe3b731c2194fae9d83e6a71b44c|ubuntu-latest|check allTests|-
