@@ -1,2 +1,2 @@
-# ref|commit|runner|gradle tasks|app, requested 2026-12-25T02:12:36Z-5162
-refactor/read-only-reminder-dates|3db2c0684673cc3b1a2d7a4f0f8160008d5a068b|ubuntu-latest|check allTests|-
+# ref|commit|runner|gradle tasks|app, requested 2026-12-25T02:17:22Z-29432
+feat/cancel-connect|4dd7311c7414aa310794cf5f1ded8364eea43930|ubuntu-latest|check allTests|-
