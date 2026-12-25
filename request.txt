@@ -1,2 +1,2 @@
-# ref|commit|runner|gradle tasks|app, requested 2026-12-25T00:20:02Z-27436
-tmp/kasio-stack/6-release|2bb8cf199b8cab54f6c52be1cd026f9bfbe23282|ubuntu-latest|check allTests|-
+# ref|commit|runner|gradle tasks|app, requested 2026-12-25T00:20:05Z-12658
+tmp/kasio-stack/7-ios-x64|5945c647e10948745bbd4ca64e228f81956e51f4|ubuntu-latest|check allTests|-
