@@ -1,2 +1,2 @@
-# ref|commit|runner|gradle tasks|app, requested 2026-12-26T02:31:23Z-17479
-refactor/kasio-public-api|56f0e79f23b5a64942ec1c800913a4cbf35bdba9|ubuntu-latest|check allTests|-
+# ref|commit|runner|gradle tasks|app, requested 2026-12-26T02:31:26Z-802
+refactor/kasio-wrap-kable|332f49f4140d5c54e4e60f50381408ca644ada5e|ubuntu-latest|check allTests|-
