@@ -1,2 +1,2 @@
-# ref|commit|runner|gradle tasks|app, requested 2026-12-26T02:28:39Z-3367
-build/kasio-ios-x64|b6b3aac35d2c3d4e94e3729a69c7757118ede69a|ubuntu-latest|check allTests|-
+# ref|commit|runner|gradle tasks|app, requested 2026-12-26T02:28:42Z-7679
+fix/duration-field-typing|aa797e55a2d403ea30a60224c53aef458f75cc5e|ubuntu-latest|check allTests|-
