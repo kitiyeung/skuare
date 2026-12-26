@@ -1,2 +1,2 @@
-# ref|commit|runner|gradle tasks|app, requested 2026-12-26T06:19:36Z-5544
-docs/store-description|c2c67f8a19a5557f4db536fcc2613d31e49ce4f7|ubuntu-latest|check allTests|-
+# ref|commit|runner|gradle tasks|app, requested 2026-12-26T06:19:40Z-32753
+docs/privacy-stored-data|6acfe431a78d61509308b1a53b892578c0fe3094|ubuntu-latest|check allTests|-
