@@ -1,2 +1,2 @@
-# ref|commit|runner|gradle tasks|app, requested 2026-12-26T06:26:19Z-17226
-test/rtl-layout-check|0fd471ab3c4c0a80f780baa2c0ff1df1182c0f52|ubuntu-latest|check allTests|-
+# ref|commit|runner|gradle tasks|app, requested 2026-12-26T06:28:17Z-12641
+fix/duration-field-typing|2d6de8ce36376a53e8ea0d9cf8ad8041d1488c17|ubuntu-latest|check allTests|-
