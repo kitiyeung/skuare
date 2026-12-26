@@ -1,2 +1,2 @@
-# ref|commit|runner|gradle tasks|app, requested 2026-12-25T06:00:38Z-21831
-chore/ios-background-sync|aa08ef9652126b41840fcce1cf0ff2295a3684a1|macos-26|allTests|app
+# ref|commit|runner|gradle tasks|app, requested 2026-12-26T09:43:02Z-9384
+build/ios-navigationevent-dependency|52500c4e188e5e3aeb4080f3d76ae6cdb5b6633b|macos-26|allTests|app
