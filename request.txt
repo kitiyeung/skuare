@@ -1,2 +1,2 @@
-# ref|commit|runner|gradle tasks|app, requested 2026-12-26T02:28:29Z-7262
-refactor/move-watch-connection-manager|a95105b5bb016bf754d3818b69797cd88541a01a|ubuntu-latest|check allTests|-
+# ref|commit|runner|gradle tasks|app, requested 2026-12-26T02:28:31Z-5147
+refactor/kasio-public-api|88e364a05e6931c7b1544e48668790513dc59005|ubuntu-latest|check allTests|-
