@@ -1,2 +1,2 @@
-# ref|commit|runner|gradle tasks|app, requested 2026-12-26T02:31:28Z-4362
-build/kasio-module|7abcfc63cdc6bc13e4e0e029f87c0bfdbfcfa0cc|ubuntu-latest|check allTests|-
+# ref|commit|runner|gradle tasks|app, requested 2026-12-26T02:31:30Z-951
+docs/kasio-0.1.0|42244c2d8795e4eb6fcc61fd5f2463eb517b9879|ubuntu-latest|check allTests|-
