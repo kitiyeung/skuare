@@ -1,2 +1,2 @@
-# ref|commit|runner|gradle tasks|app, requested 2026-12-26T02:31:26Z-802
-refactor/kasio-wrap-kable|332f49f4140d5c54e4e60f50381408ca644ada5e|ubuntu-latest|check allTests|-
+# ref|commit|runner|gradle tasks|app, requested 2026-12-26T02:31:28Z-4362
+build/kasio-module|7abcfc63cdc6bc13e4e0e029f87c0bfdbfcfa0cc|ubuntu-latest|check allTests|-
