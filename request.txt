@@ -1,2 +1,2 @@
-# ref|commit|runner|gradle tasks|app, requested 2026-12-26T06:29:44Z-18434
-feat/reset-reminder|4fb33d0b7cc23dadfa82ab4e947749024859c75e|ubuntu-latest|check allTests|-
+# ref|commit|runner|gradle tasks|app, requested 2026-12-26T06:31:51Z-26972
+fix/reminder-recurrence-cut-off|b35d7e936cb9d4a4a80e333b9456fc9564265ee7|ubuntu-latest|check allTests|-
