@@ -1,2 +1,2 @@
-# ref|commit|runner|gradle tasks|app, requested 2026-12-26T06:32:50Z-6250
-chore/ios-watch-picker|5cefd5e74ec21d764f210b0bced8f5b135b2fd2f|ubuntu-latest|check allTests|-
+# ref|commit|runner|gradle tasks|app, requested 2026-12-26T06:32:52Z-2305
+chore/ios-background-sync|812d69b9ddad90a0716a46f135ec4ad52ba2f624|ubuntu-latest|check allTests|-
