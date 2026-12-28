@@ -1,2 +1,2 @@
-# ref|commit|runner|gradle tasks|app, requested 2026-12-28T21:17:14Z-19579
-test/reminder-recurrence|89cafa4b501da077efacc6a72f77cfb7b93735cd|ubuntu-latest|check allTests|-
+# ref|commit|runner|gradle tasks|app, requested 2026-12-28T21:19:16Z-18162
+test/save-all-changes|1191d65e4b13dd597e8fb202320b66f8842f862e|ubuntu-latest|check allTests|-
