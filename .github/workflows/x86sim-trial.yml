@@ -11,57 +11,9 @@ concurrency:
   group: x86sim-trial
   cancel-in-progress: true
 
-# GitHub often has no free Mac and drops the job after 15 minutes, so each round tries two kinds, four times.
 jobs:
-  mac26-1:
-    uses: ./.github/workflows/build-app.yml
-    with:
-      runner: macos-26
-  mac15-1:
-    uses: ./.github/workflows/build-app.yml
-    with:
-      runner: macos-15
-  mac26-2:
-    needs: [mac26-1, mac15-1]
-    if: always() && needs.mac26-1.result != 'success' && needs.mac15-1.result != 'success' && needs.mac26-1.result != 'skipped'
-    uses: ./.github/workflows/build-app.yml
-    with:
-      runner: macos-26
-  mac15-2:
-    needs: [mac26-1, mac15-1]
-    if: always() && needs.mac26-1.result != 'success' && needs.mac15-1.result != 'success' && needs.mac26-1.result != 'skipped'
-    uses: ./.github/workflows/build-app.yml
-    with:
-      runner: macos-15
-  mac26-3:
-    needs: [mac26-2, mac15-2]
-    if: always() && needs.mac26-2.result != 'success' && needs.mac15-2.result != 'success' && needs.mac26-2.result != 'skipped'
-    uses: ./.github/workflows/build-app.yml
-    with:
-      runner: macos-26
-  mac15-3:
-    needs: [mac26-2, mac15-2]
-    if: always() && needs.mac26-2.result != 'success' && needs.mac15-2.result != 'success' && needs.mac26-2.result != 'skipped'
-    uses: ./.github/workflows/build-app.yml
-    with:
-      runner: macos-15
-  mac26-4:
-    needs: [mac26-3, mac15-3]
-    if: always() && needs.mac26-3.result != 'success' && needs.mac15-3.result != 'success' && needs.mac26-3.result != 'skipped'
-    uses: ./.github/workflows/build-app.yml
-    with:
-      runner: macos-26
-  mac15-4:
-    needs: [mac26-3, mac15-3]
-    if: always() && needs.mac26-3.result != 'success' && needs.mac15-3.result != 'success' && needs.mac26-3.result != 'skipped'
-    uses: ./.github/workflows/build-app.yml
-    with:
-      runner: macos-15
-
   skuare:
     name: Skuare and the pretend watch
-    needs: [mac26-1, mac15-1, mac26-2, mac15-2, mac26-3, mac15-3, mac26-4, mac15-4]
-    if: always() && contains(needs.*.result, 'success')
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     steps:
@@ -88,10 +40,10 @@ jobs:
         run: ./trial.sh install
       - name: Get iOS from Apple
         run: ./trial.sh runtime
-      - uses: actions/download-artifact@v8
+      # Built on a Mac of our own, see its built.txt: GitHub had no free Mac.
+      - uses: actions/checkout@v7
         with:
-          pattern: apps-*
-          merge-multiple: true
+          ref: 40594b47417687bd3bc283066794e46b6dc0f846
           path: apps
       - name: Start the device
         run: ./trial.sh device
