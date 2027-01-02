@@ -87,16 +87,12 @@ def main():
         stop("No commits of our own on this branch")
 
     secret = os.environ.get("SIGNING_KEY", "").replace("\r", "").strip()
+    if not secret:
+        stop("No signing key. Save it as the fork secret KITIYEUNG_MCP_SIGNING_KEY.")
     with tempfile.TemporaryDirectory() as folder:
         key = os.path.join(folder, "key")
-        if secret:
-            with open(key, "w", opener=lambda p, flags: os.open(p, flags, 0o600)) as f:
-                f.write(secret + "\n")
-        elif branch.startswith("tmp/"):
-            print("::warning::No CLOUD_SIGNING_KEY secret. Dry run with a throwaway key.")
-            subprocess.run(["ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-f", key], check=True)
-        else:
-            stop("The CLOUD_SIGNING_KEY secret is not set")
+        with open(key, "w", opener=lambda p, flags: os.open(p, flags, 0o600)) as f:
+            f.write(secret + "\n")
         new = rewrite(commits, key, folder)
 
     if not new:
@@ -107,7 +103,7 @@ def main():
     print(f"Signed {len(new)} commit(s). {branch}: {tip[:7]} -> {head[:7]}")
 
     repo = os.environ.get("GITHUB_REPOSITORY")
-    if repo and secret:
+    if repo:
         for sha in new.values():
             for _ in range(5):
                 state = subprocess.run(
