@@ -1,0 +1,63 @@
+# Called by x86sim-trial.yml, once per try for a Mac.
+name: "Build the simulator app"
+
+on:
+  workflow_call:
+    inputs:
+      runner:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  # upstream main, and our iPhone pull requests combined (feat/ios-app)
+  MAIN_SHA: b846a03
+  IOS_SHA: bb5ca6fabc959369f4fc7b7fcb84a27303068aca
+
+jobs:
+  app:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.IOS_SHA }}
+          fetch-depth: 0
+      - uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: false
+      - uses: actions/cache@v6
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: konan-${{ runner.os }}-${{ runner.arch }}-
+      - name: Newest Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)"
+          xcodebuild -version
+      - name: Build both versions
+        run: |
+          mkdir -p "$RUNNER_TEMP/apps"
+          for v in "ios $IOS_SHA" "main $MAIN_SHA"; do
+            set -- $v
+            git checkout -q --force "$2"
+            xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Debug \
+              -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd-$1" \
+              ARCHS=arm64 CODE_SIGN_IDENTITY=- build -quiet
+            app=$(ls -d "$RUNNER_TEMP/dd-$1"/Build/Products/Debug-iphonesimulator/*.app)
+            plutil -p "$app/Info.plist" | grep CFBundleIdentifier
+            tar -C "$(dirname "$app")" -czf "$RUNNER_TEMP/apps/$1.tgz" "$(basename "$app")"
+          done
+          ls -l "$RUNNER_TEMP/apps"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apps-${{ inputs.runner }}
+          overwrite: true
+          path: ${{ runner.temp }}/apps

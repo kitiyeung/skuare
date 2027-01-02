@@ -11,62 +11,62 @@ concurrency:
   group: x86sim-trial
   cancel-in-progress: true
 
-env:
-  # upstream main, and our iPhone pull requests combined (feat/ios-app)
-  MAIN_SHA: b846a03
-  IOS_SHA: bb5ca6fabc959369f4fc7b7fcb84a27303068aca
-
+# GitHub often has no free Mac and drops the job after 15 minutes, so each round tries two kinds, four times.
 jobs:
-  app:
-    name: Build the simulator app
-    runs-on: macos-26
-    timeout-minutes: 90
+  mac26-1:
+    uses: ./.github/workflows/build-app.yml
+    with:
+      runner: macos-26
+  mac15-1:
+    uses: ./.github/workflows/build-app.yml
+    with:
+      runner: macos-15
+  mac26-2:
+    needs: [mac26-1, mac15-1]
+    if: always() && needs.mac26-1.result != 'success' && needs.mac15-1.result != 'success' && needs.mac26-1.result != 'skipped'
+    uses: ./.github/workflows/build-app.yml
+    with:
+      runner: macos-26
+  mac15-2:
+    needs: [mac26-1, mac15-1]
+    if: always() && needs.mac26-1.result != 'success' && needs.mac15-1.result != 'success' && needs.mac26-1.result != 'skipped'
+    uses: ./.github/workflows/build-app.yml
+    with:
+      runner: macos-15
+  mac26-3:
+    needs: [mac26-2, mac15-2]
+    if: always() && needs.mac26-2.result != 'success' && needs.mac15-2.result != 'success' && needs.mac26-2.result != 'skipped'
+    uses: ./.github/workflows/build-app.yml
+    with:
+      runner: macos-26
+  mac15-3:
+    needs: [mac26-2, mac15-2]
+    if: always() && needs.mac26-2.result != 'success' && needs.mac15-2.result != 'success' && needs.mac26-2.result != 'skipped'
+    uses: ./.github/workflows/build-app.yml
+    with:
+      runner: macos-15
+  mac26-4:
+    needs: [mac26-3, mac15-3]
+    if: always() && needs.mac26-3.result != 'success' && needs.mac15-3.result != 'success' && needs.mac26-3.result != 'skipped'
+    uses: ./.github/workflows/build-app.yml
+    with:
+      runner: macos-26
+  mac15-4:
+    needs: [mac26-3, mac15-3]
+    if: always() && needs.mac26-3.result != 'success' && needs.mac15-3.result != 'success' && needs.mac26-3.result != 'skipped'
+    uses: ./.github/workflows/build-app.yml
+    with:
+      runner: macos-15
+
+  skuare:
+    name: Skuare and the pretend watch
+    needs: [mac26-1, mac15-1, mac26-2, mac15-2, mac26-3, mac15-3, mac26-4, mac15-4]
+    if: always() && contains(needs.*.result, 'success')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: ${{ env.IOS_SHA }}
-          fetch-depth: 0
-      - uses: actions/setup-java@v6
-        with:
-          distribution: 'temurin'
-          java-version: 21
-      - uses: gradle/actions/setup-gradle@v6
-        with:
-          cache-read-only: false
-      - uses: actions/cache@v6
-        with:
-          path: ~/.konan
-          key: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml') }}
-          restore-keys: konan-${{ runner.os }}-${{ runner.arch }}-
-      - name: Build both versions
-        run: |
-          mkdir -p "$RUNNER_TEMP/apps"
-          for v in "ios $IOS_SHA" "main $MAIN_SHA"; do
-            set -- $v
-            git checkout -q --force "$2"
-            xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Debug \
-              -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd-$1" \
-              ARCHS=arm64 CODE_SIGN_IDENTITY=- build -quiet
-            app=$(ls -d "$RUNNER_TEMP/dd-$1"/Build/Products/Debug-iphonesimulator/*.app)
-            plutil -p "$app/Info.plist" | grep CFBundleIdentifier
-            tar -C "$(dirname "$app")" -czf "$RUNNER_TEMP/apps/$1.tgz" "$(basename "$app")"
-          done
-          ls -l "$RUNNER_TEMP/apps"
-      - uses: actions/upload-artifact@v7
-        with:
-          name: apps
-          path: ${{ runner.temp }}/apps
-
-  # Starts at once, so the simulator's own problems show while the Mac job waits for a machine.
-  boot:
-    name: Start the simulator
-    runs-on: ubuntu-24.04
-    timeout-minutes: 240
-    steps:
-      - &checkout
-        uses: actions/checkout@v7
-      - &room
-        name: Make room
+      - name: Make room
         run: |
           df -h
           root=$(df --output=avail / | tail -1); mnt=$(df --output=avail /mnt | tail -1)
@@ -84,41 +84,25 @@ jobs:
           } >> "$GITHUB_ENV"
           echo "$dir/bin" >> "$GITHUB_PATH"
           command -v convert || { sudo apt-get update -q; sudo apt-get install -qy imagemagick; }
-      - &install
-        name: Install x86sim
+      - name: Install x86sim
         run: ./trial.sh install
-      - &runtime
-        name: Get iOS from Apple
+      - name: Get iOS from Apple
         run: ./trial.sh runtime
-      - &device
-        name: Start the device
-        run: ./trial.sh device
-      - &pictures
-        name: Pictures
-        if: always()
-        run: ./trial.sh print
-
-  skuare:
-    name: Skuare and the pretend watch
-    needs: app
-    runs-on: ubuntu-24.04
-    timeout-minutes: 300
-    steps:
-      - *checkout
-      - *room
-      - *install
-      - *runtime
       - uses: actions/download-artifact@v8
         with:
-          name: apps
+          pattern: apps-*
+          merge-multiple: true
           path: apps
-      - *device
+      - name: Start the device
+        run: ./trial.sh device
       - name: Upstream main
         run: mkdir main && tar -C main -xzf apps/main.tgz && ./trial.sh app main main/*.app
       - name: Our iPhone pull requests
         if: always()
         run: mkdir ios && tar -C ios -xzf apps/ios.tgz && ./trial.sh app ios ios/*.app
-      - *pictures
+      - name: Pictures
+        if: always()
+        run: ./trial.sh print
       - uses: actions/upload-artifact@v7
         if: always()
         with:
