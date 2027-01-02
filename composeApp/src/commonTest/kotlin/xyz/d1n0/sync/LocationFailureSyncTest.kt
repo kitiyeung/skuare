@@ -111,7 +111,7 @@ class LocationFailureSyncTest {
 				connectionManager = WatchConnectionManager(),
 				pairedWatchRepository = watches,
 				installationRepository = InstallationRepository(FakeAppConfigDao(APP_INFO.id)),
-				presenceMonitor = UnsupportedWatchPresenceMonitor(),
+				presenceMonitor = NoPresenceMonitor(),
 				appSettingsRepository = settings,
 				pressedLocationRepository = PressedLocationRepository(locationDao),
 				locationProvider = provider,
@@ -175,5 +175,11 @@ class LocationFailureSyncTest {
 		val location = press.assertSynced(press.sync(locationDao = full))
 
 		assertEquals("Disk full", assertIs<LocationResult.Failed>(location).error.message)
+	}
+
+	private class NoPresenceMonitor : WatchPresenceMonitor {
+		override val isSupported = false
+		override suspend fun register(watch: PairedWatch) = watch
+		override suspend fun unregister(watch: PairedWatch) = Unit
 	}
 }
