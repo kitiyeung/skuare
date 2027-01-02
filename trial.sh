@@ -92,9 +92,10 @@ cmd_app() {
 		T=300 phone launch "$BUNDLE"
 		for _ in $(seq 12); do
 			phone snapshot 2>/dev/null | grep -E '"(Allow|OK|Pair a new watch)"' >"$OUT/found" && cat "$OUT/found"
+			# a question from iOS lies over the app and takes the taps
+			grep -q '"Allow"' "$OUT/found" && { phone tap "Allow" --after none; sleep 1; continue; }
+			grep -q '"OK"' "$OUT/found" && { phone tap "OK" --after none; sleep 1; continue; }
 			grep -q 'Pair a new watch' "$OUT/found" && { ready=1; break 2; }
-			grep -q '"Allow"' "$OUT/found" && phone tap "Allow" --after none
-			grep -q '"OK"' "$OUT/found" && phone tap "OK" --after none
 			phone app-state "$BUNDLE" | grep -q 'not running' && break 2
 			sleep 2
 		done
@@ -124,11 +125,13 @@ cmd_app() {
 	say "$name: the app's log"
 	phone app-state "$BUNDLE"
 	T=180 phone logs "$BUNDLE" 2>&1 | grep -vE 'EventDispatch|send gesture' | tail -250
+	say "$name: the app's own lines"
+	T=180 phone log show --last 5m 2>&1 | grep -E ' skuare(\[|:)' | grep -vE 'UIKit|BackBoard|Keyboard|FrontBoard|Metal|network:|CoreAnimation|GenerativeModels|CoreFoundation|xpc:' | cut -c1-400 | tail -120
 	for f in $(ls -t "$X86SIM_CACHE/a64prefix-$PHONE"/private/var/tmp/x86sim-a64/skuare.*.log | head -1); do
 		echo "-- $f"; head -60 "$f" | cut -c1-400
 	done
 	say "$name: the system's words on accessories"
-	T=180 phone log show --last 5m 2>&1 | grep -iE 'deviceaccess|accessorysetup|ASAccessory|DASession' |
+	T=180 phone log show --last 5m 2>&1 | grep -iE 'deviceaccess|accessorysetup|ASAccessory|DASession|com.apple.AccessorySetup|PermittedBluetooth' |
 		grep -vE 'containermanager|TransactionLog|DeviceAccessClient|SBApplication|launchservices' | cut -c1-500 | tail -150
 	phone ps | grep -iE 'deviceaccess|accessory|bluetooth'
 	say "$name: the app's own demo watch"
