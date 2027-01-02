@@ -4,6 +4,8 @@ name: "iPhone Simulator (optional)"
 # licence allows its simulator only on Apple computers, and the second job is a Linux machine.
 on:
   workflow_dispatch:
+  push:
+    branches: ['ci/x86sim-pr-test']
 
 permissions:
   contents: read
@@ -77,3 +79,48 @@ jobs:
         with:
           name: screens
           path: screens
+      - name: Pictures in the log
+        if: always()
+        run: |
+          command -v convert >/dev/null || { sudo apt-get update -q; sudo apt-get install -qy imagemagick >/dev/null; }
+          for f in screens/*.png; do
+            echo "-----BEGIN PICTURE $(basename "$f" .png)"; convert "$f" -resize 420x -quality 70 jpg:- | base64 -w 3000; echo "-----END PICTURE"
+          done
+
+  imac-app:
+    name: The same with the app built on the iMac
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      OUT: ${{ github.workspace }}/screens
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v7
+      - run: |
+          git fetch -q --depth 1 origin 5d5891b76e9b871da9b5aa122d6c0ad9ebd03610
+          git show FETCH_HEAD:main.tgz > skuare-simulator.tgz
+      - name: Install x86sim
+        run: |
+          # it needs the room, and namespaces without root, which Ubuntu turns off
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 fs.inotify.max_user_instances=1024
+          scripts/x86sim/run.sh install
+      # Nothing of Apple's is uploaded or cached here. Keep it that way, both would share it with others.
+      - name: Start a simulated iPhone
+        run: scripts/x86sim/run.sh start
+      - name: Pair the watch and open each screen
+        run: |
+          mkdir app && tar -C app -xzf skuare-simulator.tgz
+          scripts/x86sim/run.sh check app/*.app
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screens
+          path: screens
+      - name: Pictures in the log
+        if: always()
+        run: |
+          command -v convert >/dev/null || { sudo apt-get update -q; sudo apt-get install -qy imagemagick >/dev/null; }
+          for f in screens/*.png; do
+            echo "-----BEGIN PICTURE $(basename "$f" .png)"; convert "$f" -resize 420x -quality 70 jpg:- | base64 -w 3000; echo "-----END PICTURE"
+          done
