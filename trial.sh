@@ -74,19 +74,24 @@ cmd_app() {
 	: >"$OUT/$name-watch.log"
 	PATH=$PATH python3 -u "$here/pretend_watch.py" run "$PHONE" >"$OUT/$name-watch.log" 2>&1 &
 	local watch=$!
-	T=300 phone launch "$BUNDLE"
-	sleep 20
-	shot "$name-1-opened"
-	# whatever iOS asks first
-	for _ in 1 2 3; do
-		phone tap "Allow" --after none 2>/dev/null || phone tap "OK" --after none 2>/dev/null || break
-		sleep 3
+	# CoreBluetooth has no permission check in a simulator, so the permission reads as not decided for good. The app
+	# then shows the pairing button only if nothing makes it read the permission again: start it until the button is there.
+	local try ready=
+	for try in 1 2 3 4 5 6; do
+		say "$name: start $try"
+		phone terminate "$BUNDLE" >/dev/null 2>&1
+		T=300 phone launch "$BUNDLE"
+		for _ in $(seq 12); do
+			phone snapshot 2>/dev/null | grep -E '"(Allow|OK|Pair a new watch)"' >"$OUT/found" && cat "$OUT/found"
+			grep -q 'Pair a new watch' "$OUT/found" && { ready=1; break 2; }
+			grep -q '"Allow"' "$OUT/found" && phone tap "Allow" --after none
+			grep -q '"OK"' "$OUT/found" && phone tap "OK" --after none
+			phone app-state "$BUNDLE" | grep -q 'not running' && break 2
+			sleep 2
+		done
 	done
-	shot "$name-2-list"
-	phone app-state "$BUNDLE"
-
 	say "$name: pair the pretend watch"
-	phone tap "Pair a new watch"
+	[ -n "$ready" ] && phone tap "Pair a new watch"
 	sleep 6
 	shot "$name-5-pairing"
 	sleep 20
