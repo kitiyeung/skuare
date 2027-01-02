@@ -384,6 +384,8 @@ class PairingScreenViewModelTest {
 
 	@Test
 	fun asksForBluetoothThenNotifications() = runTest {
+		// iOS asks for no Bluetooth permission here, the watch picker grants it
+		if (watchPickerGrantsBluetooth) return@runTest
 		val viewModel = viewModel()
 
 		viewModel.onEvent(PairingUiEvent.RequestPermissions)
@@ -397,6 +399,8 @@ class PairingScreenViewModelTest {
 
 	@Test
 	fun aDeniedPromptIsNotShownAgain() = runTest {
+		// iOS asks for no Bluetooth permission here, the watch picker grants it
+		if (watchPickerGrantsBluetooth) return@runTest
 		permissions.refusals[Permission.BLUETOOTH_SCAN] = DeniedException(Permission.BLUETOOTH_SCAN)
 		val viewModel = viewModel()
 
@@ -412,6 +416,8 @@ class PairingScreenViewModelTest {
 
 	@Test
 	fun permissionsAllowedInTheSettingsCountOnceTheListIsBack() = runTest {
+		// iOS asks for no Bluetooth permission here, the watch picker grants it
+		if (watchPickerGrantsBluetooth) return@runTest
 		permissions[Permission.BLUETOOTH_SCAN] = PermissionState.DeniedAlways
 		val viewModel = viewModel()
 
@@ -429,6 +435,8 @@ class PairingScreenViewModelTest {
 
 	@Test
 	fun tellsAPromptDeniedForGoodFromOneThatWasClosed() = runTest {
+		// iOS asks for no Bluetooth permission here, the watch picker grants it
+		if (watchPickerGrantsBluetooth) return@runTest
 		permissions[Permission.BLUETOOTH_SCAN] = PermissionState.Granted
 		permissions.refusals[Permission.BLUETOOTH_CONNECT] = DeniedAlwaysException(Permission.BLUETOOTH_CONNECT)
 		val denied = viewModel()
