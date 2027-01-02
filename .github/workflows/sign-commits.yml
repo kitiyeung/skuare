@@ -22,6 +22,6 @@ jobs:
           fetch-depth: 0
       - name: Sign and push back
         env:
-          SIGNING_KEY: ${{ secrets.KITIYEUNG_MCP_SIGNING_KEY || secrets.CLOUD_SIGNING_KEY }}
+          SIGNING_KEY: ${{ secrets.CLOUD_SIGNING_KEY }}
           GH_TOKEN: ${{ github.token }}
         run: python3 -I "$GITHUB_WORKSPACE/sign.py" "$GITHUB_WORKSPACE/request.txt"

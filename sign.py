@@ -88,7 +88,7 @@ def main():
 
     secret = os.environ.get("SIGNING_KEY", "").replace("\r", "").strip()
     if not secret:
-        stop("No signing key. Save it as the fork secret KITIYEUNG_MCP_SIGNING_KEY.")
+        stop("No signing key. Save it as the fork secret CLOUD_SIGNING_KEY.")
     with tempfile.TemporaryDirectory() as folder:
         key = os.path.join(folder, "key")
         with open(key, "w", opener=lambda p, flags: os.open(p, flags, 0o600)) as f:
