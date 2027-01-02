@@ -17,6 +17,7 @@ import time
 
 NAME = "CASIO GW-B5600#"
 SUFFIX = "-B012-49A8-B1F8-394FB2032B0F"
+ADVERTISED = "00001804-0000-1000-8000-00805F9B34FB"  # 1804 in its long form, see trial.sh
 SERVICE = "26EB000D" + SUFFIX
 REQUEST = "26EB002C" + SUFFIX
 IO = "26EB002D" + SUFFIX
@@ -53,7 +54,7 @@ def describe() -> dict:
 	return {
 		"name": NAME,
 		"rssi": -50,
-		"advertisement": {"localName": NAME, "serviceUUIDs": ["1804"]},
+		"advertisement": {"localName": NAME, "serviceUUIDs": ["1804", ADVERTISED]},
 		"services": [
 			{"uuid": "1804", "primary": True, "characteristics": []},
 			{"uuid": SERVICE, "primary": True, "characteristics": [

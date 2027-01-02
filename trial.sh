@@ -34,6 +34,15 @@ cmd_install() {
 	rm "$file"
 	printf '#!/bin/sh\nexec "%s/squashfs-root/AppRun" x86sim "$@"\n' "$X86SIM_HOME" >"$X86SIM_HOME/bin/x86sim"
 	chmod +x "$X86SIM_HOME/bin/x86sim"
+	# Kable asks for 1804 in its long form. CoreBluetooth treats both forms as one UUID, but x86sim 0.25.0 compares the
+	# bytes and always shortens the peripheral's. So keep the long form: break the suffix that it looks for.
+	python3 - "$X86SIM_HOME"/squashfs-root/usr/share/x86sim/payload/host/bluetoothsim/arm64/bluetoothsim <<-'EOF' || exit 1
+		import sys
+		path, suffix = sys.argv[1], b"-0000-1000-8000-00805F9B34FB"
+		data = open(path, "rb").read()
+		assert data.count(suffix) == 1
+		open(path, "wb").write(data.replace(suffix, suffix.lower()))
+	EOF
 	sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 	sudo sysctl -w fs.inotify.max_user_instances=1024
 	x86sim version
@@ -106,7 +115,7 @@ cmd_app() {
 	fi
 
 	# Apple's picker, where the app uses it
-	for button in "$NAME" "Set Up" "Pair" "Allow" "Done"; do
+	for button in "$NAME" "Set Up" "Allow" "Done"; do
 		phone tap "$button" --after none 2>/dev/null && { sleep 5; shot "$name-7-picker-$(tr -dc A-Za-z <<<"$button")"; }
 	done
 	say "$name: what the watch saw"
