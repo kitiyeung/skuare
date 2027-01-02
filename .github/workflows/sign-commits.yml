@@ -1,0 +1,27 @@
+# Fork tooling only. Never part of a pull request to upstream.
+name: "Sign commits"
+run-name: "Sign commits: ${{ github.event.head_commit.message }}"
+
+on:
+  push:
+    branches: ['ci/sign-commits']
+    paths: ['request.txt']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sign-commits-${{ github.sha }}
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Sign and push back
+        env:
+          SIGNING_KEY: ${{ secrets.CLOUD_SIGNING_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I "$GITHUB_WORKSPACE/sign.py" "$GITHUB_WORKSPACE/request.txt"
