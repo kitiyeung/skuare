@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [fixed]
+        app: [main]
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     steps:

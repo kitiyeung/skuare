@@ -13,6 +13,8 @@ to 5 are empty, as DemoWatch has them.
 import json
 import subprocess
 import sys
+import tempfile
+import threading
 import time
 
 NAME = "CASIO GW-B5600#"
@@ -98,16 +100,36 @@ class Watch:
 		return (IO, record) if record else None
 
 
+def advertise(x86sim: list, searching: threading.Event):
+	"""A watch advertises again and again, x86sim's peripheral only when a search starts or its file changes.
+
+	Kable starts the search before it listens for results, so it can miss a single advertisement."""
+	with tempfile.NamedTemporaryFile("w", suffix=".json") as file:
+		json.dump(describe(), file)
+		file.flush()
+		while True:
+			searching.wait()
+			subprocess.run(x86sim + ["add", file.name], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+			time.sleep(1)
+
+
 def run(phone: str, status: str):
 	watch = Watch(status)
 	x86sim = ["x86sim", "--phone", phone, "bluetooth"]
+	searching = threading.Event()
+	threading.Thread(target=advertise, args=(x86sim, searching), daemon=True).start()
 	log = subprocess.Popen(x86sim + ["log", "--follow"], stdout=subprocess.PIPE, text=True)
 	for line in log.stdout:
 		try:
 			event = json.loads(line)
 		except ValueError:
 			continue
-		if event.get("peripheral") != NAME:
+		if event["event"] == "scan" and not event["app"].startswith("com.apple."):
+			print(f"{time.strftime('%H:%M:%S')} search by {event['app']} for {event['services']}", flush=True)
+			searching.set()
+		if event["event"] in ("stop-scan", "connect-request", "connect"):
+			searching.clear()
+		if event.get("peripheral") != NAME or event["event"] == "peripheral-changed":
 			continue
 		kind, value = event["event"], event.get("value", "")
 		characteristic = str(event.get("characteristic", "")).upper()
