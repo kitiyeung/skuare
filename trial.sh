@@ -119,7 +119,9 @@ cmd_app() {
 		echo "-- $f"; head -60 "$f" | cut -c1-400
 	done
 	say "$name: the system's words on accessories"
-	T=180 phone log show --last 5m 2>&1 | grep -iE 'deviceaccess|accessorysetup|ASAccessory|DASession' | tail -60
+	T=180 phone log show --last 5m 2>&1 | grep -iE 'deviceaccess|accessorysetup|ASAccessory|DASession' |
+		grep -vE 'containermanager|TransactionLog|DeviceAccessClient|SBApplication|launchservices' | cut -c1-500 | tail -150
+	phone ps | grep -iE 'deviceaccess|accessory|bluetooth'
 	say "$name: the app's own demo watch"
 	phone tap "More options"
 	phone tap "Connect to a demo watch"

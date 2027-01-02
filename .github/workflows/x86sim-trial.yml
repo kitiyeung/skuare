@@ -13,7 +13,11 @@ concurrency:
 
 jobs:
   skuare:
-    name: Skuare and the pretend watch
+    name: Skuare and the pretend watch (${{ matrix.app }})
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [fixed]
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     steps:
@@ -43,22 +47,17 @@ jobs:
       # Built on a Mac of our own, see its built.txt: GitHub had no free Mac.
       - uses: actions/checkout@v7
         with:
-          ref: 40594b47417687bd3bc283066794e46b6dc0f846
+          ref: 5d5891b76e9b871da9b5aa122d6c0ad9ebd03610
           path: apps
       - name: Start the device
         run: ./trial.sh device
-      - name: Upstream main
-        run: mkdir main && tar -C main -xzf apps/main.tgz && ./trial.sh app main main/*.app
-      # without the fix it ends at launch, kept as the comparison
-      - name: The iPhone branch as it is
-        if: always()
-        continue-on-error: true
-        run: mkdir ios && tar -C ios -xzf apps/ios.tgz && ./trial.sh app ios ios/*.app
+      - name: Skuare
+        run: mkdir ${{ matrix.app }} && tar -C ${{ matrix.app }} -xzf apps/${{ matrix.app }}.tgz && ./trial.sh app ${{ matrix.app }} ${{ matrix.app }}/*.app
       - name: Pictures
         if: always()
         run: ./trial.sh print
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: screens
+          name: screens-${{ matrix.app }}
           path: out
