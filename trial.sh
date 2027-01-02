@@ -7,6 +7,7 @@ SHA256=2e7c344c3da4cd364fa86817b38115d1d2eed3a158544199129643d529ef98f3
 RUNTIME=24B8117 # iOS 27.2
 MODEL="iPhone 17 Pro"
 PHONE=skuare
+NAME="CASIO GW-B5600#"
 BUNDLE=${BUNDLE:-xyz.d1n0.skuare}
 OUT=${OUT:-$PWD/out}
 mkdir -p "$OUT"
@@ -68,7 +69,6 @@ cmd_app() {
 	say "app $name"
 	phone terminate "$BUNDLE" >/dev/null 2>&1
 	phone uninstall "$BUNDLE" >/dev/null 2>&1
-	phone bluetooth clear
 	T=600 phone install "$app" || return 1
 	phone privacy grant bluetooth "$BUNDLE" || echo "no privacy service for Bluetooth"
 	: >"$OUT/$name-watch.log"
@@ -85,14 +85,6 @@ cmd_app() {
 	shot "$name-2-list"
 	phone app-state "$BUNDLE"
 
-	say "$name: the app's own demo watch"
-	phone tap "More options"
-	phone tap "Connect to a demo watch"
-	sleep 8
-	shot "$name-3-demo"
-	phone swipe back; sleep 4
-	shot "$name-4-back"
-
 	say "$name: pair the pretend watch"
 	phone tap "Pair a new watch"
 	sleep 6
@@ -108,15 +100,37 @@ cmd_app() {
 		done
 	fi
 
+	# Apple's picker, where the app uses it
+	for button in "$NAME" "Set Up" "Pair" "Allow" "Done"; do
+		phone tap "$button" --after none 2>/dev/null && { sleep 5; shot "$name-7-picker-$(tr -dc A-Za-z <<<"$button")"; }
+	done
 	say "$name: what the watch saw"
 	cat "$OUT/$name-watch.log"
 	phone bluetooth log | tail -150
 	say "$name: the app's log"
 	phone app-state "$BUNDLE"
-	T=180 phone logs "$BUNDLE" 2>&1 | tail -250
+	T=180 phone logs "$BUNDLE" 2>&1 | grep -vE 'EventDispatch|send gesture' | tail -250
+	for f in $(ls -t "$X86SIM_CACHE/a64prefix-$PHONE"/private/var/tmp/x86sim-a64/skuare.*.log | head -1); do
+		echo "-- $f"; head -60 "$f" | cut -c1-400
+	done
 	say "$name: the system's words on accessories"
 	T=180 phone log show --last 5m 2>&1 | grep -iE 'deviceaccess|accessorysetup|ASAccessory|DASession' | tail -60
+	say "$name: the app's own demo watch"
+	phone tap "More options"
+	phone tap "Connect to a demo watch"
+	sleep 8
+	shot "$name-3-demo"
+	for tab in Alarms Timer Reminders Settings; do
+		phone tap "$tab" --after none && { sleep 3; shot "$name-4-$tab"; }
+	done
+
 	kill $watch 2>/dev/null
+	say "$name: result"
+	local ok=0
+	for want in "connect " "answer 26EB002D 22" "answer 26EB0024" "answer 26EB002D 1d"; do
+		if grep -q "$want" "$OUT/$name-watch.log"; then echo "yes  $want"; else echo "NO   $want"; ok=1; fi
+	done
+	return $ok
 }
 
 # the artifact host is not reachable from everywhere, so the pictures also go in the job log

@@ -49,8 +49,10 @@ jobs:
         run: ./trial.sh device
       - name: Upstream main
         run: mkdir main && tar -C main -xzf apps/main.tgz && ./trial.sh app main main/*.app
-      - name: Our iPhone pull requests
+      # without the fix it ends at launch, kept as the comparison
+      - name: The iPhone branch as it is
         if: always()
+        continue-on-error: true
         run: mkdir ios && tar -C ios -xzf apps/ios.tgz && ./trial.sh app ios ios/*.app
       - name: Pictures
         if: always()
@@ -60,3 +62,85 @@ jobs:
         with:
           name: screens
           path: out
+
+  fixed:
+    name: The iPhone branch with the notification fix
+    needs: [mac26-1, mac15-1, mac26-2, mac15-2, mac26-3, mac15-3]
+    if: always() && contains(needs.*.result, 'success')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+      - name: Make room
+        run: |
+          df -h
+          root=$(df --output=avail / | tail -1); mnt=$(df --output=avail /mnt | tail -1)
+          if [ "$mnt" -gt "$root" ]; then dir=/mnt/x86sim; else
+            dir=$HOME/x86sim
+            sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          fi
+          sudo mkdir -p "$dir"; sudo chown "$(id -u):$(id -g)" "$dir"
+          {
+            echo "X86SIM_HOME=$dir"
+            echo "X86SIM_DATA=$dir/data"
+            echo "X86SIM_CACHE=$dir/cache"
+            echo "X86SIM_NO_AUTO_AOT=1"
+            echo "OUT=$GITHUB_WORKSPACE/out"
+          } >> "$GITHUB_ENV"
+          echo "$dir/bin" >> "$GITHUB_PATH"
+          command -v convert || { sudo apt-get update -q; sudo apt-get install -qy imagemagick; }
+      - name: Install x86sim
+        run: ./trial.sh install
+      - name: Get iOS from Apple
+        run: ./trial.sh runtime
+      # one folder per Mac, the first one is used
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: apps-*
+          path: apps
+      - name: Start the device
+        run: ./trial.sh device
+      - name: The iPhone branch
+        run: mkdir fixed && tar -C fixed -xzf "$(ls apps/*/fixed.tgz | head -1)" && ./trial.sh app fixed fixed/*.app
+      - name: Pictures
+        if: always()
+        run: ./trial.sh print
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screens-fixed
+          path: out
+
+  # GitHub often has no free Mac and drops the job after 15 minutes, so two kinds and three rounds
+  mac26-1:
+    uses: ./.github/workflows/build-app.yml
+    with:
+      runner: macos-26
+  mac15-1:
+    uses: ./.github/workflows/build-app.yml
+    with:
+      runner: macos-15
+  mac26-2:
+    needs: [mac26-1, mac15-1]
+    if: always() && needs.mac26-1.result != 'success' && needs.mac15-1.result != 'success' && needs.mac26-1.result != 'skipped'
+    uses: ./.github/workflows/build-app.yml
+    with:
+      runner: macos-26
+  mac15-2:
+    needs: [mac26-1, mac15-1]
+    if: always() && needs.mac26-1.result != 'success' && needs.mac15-1.result != 'success' && needs.mac26-1.result != 'skipped'
+    uses: ./.github/workflows/build-app.yml
+    with:
+      runner: macos-15
+  mac26-3:
+    needs: [mac26-2, mac15-2]
+    if: always() && needs.mac26-2.result != 'success' && needs.mac15-2.result != 'success' && needs.mac26-2.result != 'skipped'
+    uses: ./.github/workflows/build-app.yml
+    with:
+      runner: macos-26
+  mac15-3:
+    needs: [mac26-2, mac15-2]
+    if: always() && needs.mac26-2.result != 'success' && needs.mac15-2.result != 'success' && needs.mac26-2.result != 'skipped'
+    uses: ./.github/workflows/build-app.yml
+    with:
+      runner: macos-15
